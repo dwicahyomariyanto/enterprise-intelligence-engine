@@ -1,0 +1,1264 @@
+{
+  "Tenant": [
+    {
+      "tenant_id": "t_arcadia",
+      "name": "Arcadia Design Build"
+    },
+    {
+      "tenant_id": "t_meridian",
+      "name": "Meridian Civil Works"
+    }
+  ],
+  "Jurisdiction": [
+    {
+      "jurisdiction_id": "j_port_alder",
+      "name": "City of Port Alder"
+    },
+    {
+      "jurisdiction_id": "j_riverton",
+      "name": "Riverton County"
+    },
+    {
+      "jurisdiction_id": "j_greyhaven",
+      "name": "Township of Greyhaven"
+    }
+  ],
+  "Regulation": [
+    {
+      "regulation_id": "reg_pa_building",
+      "code": "PA-BUI-101",
+      "title": "City of Port Alder Structural submittals",
+      "jurisdiction_id": "j_port_alder",
+      "applies_to": [
+        "building"
+      ],
+      "summary": "Structural submittals requirements for building permits in City of Port Alder."
+    },
+    {
+      "regulation_id": "reg_pa_electrical",
+      "code": "PA-ELE-201",
+      "title": "City of Port Alder Electrical service and load calculations",
+      "jurisdiction_id": "j_port_alder",
+      "applies_to": [
+        "electrical"
+      ],
+      "summary": "Electrical service and load calculations requirements for electrical permits in City of Port Alder."
+    },
+    {
+      "regulation_id": "reg_pa_grading",
+      "code": "PA-GRA-301",
+      "title": "City of Port Alder Grading, drainage and soil reports",
+      "jurisdiction_id": "j_port_alder",
+      "applies_to": [
+        "grading"
+      ],
+      "summary": "Grading, drainage and soil reports requirements for grading permits in City of Port Alder."
+    },
+    {
+      "regulation_id": "reg_pa_fire",
+      "code": "PA-FIR-401",
+      "title": "City of Port Alder Fire egress and suppression plans",
+      "jurisdiction_id": "j_port_alder",
+      "applies_to": [
+        "fire"
+      ],
+      "summary": "Fire egress and suppression plans requirements for fire permits in City of Port Alder."
+    },
+    {
+      "regulation_id": "reg_pa_environmental",
+      "code": "PA-ENV-501",
+      "title": "City of Port Alder Wetland and habitat protection",
+      "jurisdiction_id": "j_port_alder",
+      "applies_to": [
+        "environmental"
+      ],
+      "summary": "Wetland and habitat protection requirements for environmental permits in City of Port Alder."
+    },
+    {
+      "regulation_id": "reg_rc_building",
+      "code": "RC-BUI-101",
+      "title": "Riverton County Structural submittals",
+      "jurisdiction_id": "j_riverton",
+      "applies_to": [
+        "building"
+      ],
+      "summary": "Structural submittals requirements for building permits in Riverton County."
+    },
+    {
+      "regulation_id": "reg_rc_electrical",
+      "code": "RC-ELE-201",
+      "title": "Riverton County Electrical service and load calculations",
+      "jurisdiction_id": "j_riverton",
+      "applies_to": [
+        "electrical"
+      ],
+      "summary": "Electrical service and load calculations requirements for electrical permits in Riverton County."
+    },
+    {
+      "regulation_id": "reg_rc_grading",
+      "code": "RC-GRA-301",
+      "title": "Riverton County Grading, drainage and soil reports",
+      "jurisdiction_id": "j_riverton",
+      "applies_to": [
+        "grading"
+      ],
+      "summary": "Grading, drainage and soil reports requirements for grading permits in Riverton County."
+    },
+    {
+      "regulation_id": "reg_rc_fire",
+      "code": "RC-FIR-401",
+      "title": "Riverton County Fire egress and suppression plans",
+      "jurisdiction_id": "j_riverton",
+      "applies_to": [
+        "fire"
+      ],
+      "summary": "Fire egress and suppression plans requirements for fire permits in Riverton County."
+    },
+    {
+      "regulation_id": "reg_rc_environmental",
+      "code": "RC-ENV-501",
+      "title": "Riverton County Wetland and habitat protection",
+      "jurisdiction_id": "j_riverton",
+      "applies_to": [
+        "environmental"
+      ],
+      "summary": "Wetland and habitat protection requirements for environmental permits in Riverton County."
+    },
+    {
+      "regulation_id": "reg_gh_building",
+      "code": "GH-BUI-101",
+      "title": "Township of Greyhaven Structural submittals",
+      "jurisdiction_id": "j_greyhaven",
+      "applies_to": [
+        "building"
+      ],
+      "summary": "Structural submittals requirements for building permits in Township of Greyhaven."
+    },
+    {
+      "regulation_id": "reg_gh_electrical",
+      "code": "GH-ELE-201",
+      "title": "Township of Greyhaven Electrical service and load calculations",
+      "jurisdiction_id": "j_greyhaven",
+      "applies_to": [
+        "electrical"
+      ],
+      "summary": "Electrical service and load calculations requirements for electrical permits in Township of Greyhaven."
+    },
+    {
+      "regulation_id": "reg_gh_grading",
+      "code": "GH-GRA-301",
+      "title": "Township of Greyhaven Grading, drainage and soil reports",
+      "jurisdiction_id": "j_greyhaven",
+      "applies_to": [
+        "grading"
+      ],
+      "summary": "Grading, drainage and soil reports requirements for grading permits in Township of Greyhaven."
+    },
+    {
+      "regulation_id": "reg_gh_fire",
+      "code": "GH-FIR-401",
+      "title": "Township of Greyhaven Fire egress and suppression plans",
+      "jurisdiction_id": "j_greyhaven",
+      "applies_to": [
+        "fire"
+      ],
+      "summary": "Fire egress and suppression plans requirements for fire permits in Township of Greyhaven."
+    },
+    {
+      "regulation_id": "reg_gh_environmental",
+      "code": "GH-ENV-501",
+      "title": "Township of Greyhaven Wetland and habitat protection",
+      "jurisdiction_id": "j_greyhaven",
+      "applies_to": [
+        "environmental"
+      ],
+      "summary": "Wetland and habitat protection requirements for environmental permits in Township of Greyhaven."
+    }
+  ],
+  "Project": [
+    {
+      "project_id": "t_arcadia_p1",
+      "tenant_id": "t_arcadia",
+      "name": "Northgate Logistics Hub",
+      "jurisdiction_id": "j_greyhaven",
+      "project_type": "industrial"
+    },
+    {
+      "project_id": "t_arcadia_p2",
+      "tenant_id": "t_arcadia",
+      "name": "Riverside Parking Structure",
+      "jurisdiction_id": "j_riverton",
+      "project_type": "industrial"
+    },
+    {
+      "project_id": "t_arcadia_p3",
+      "tenant_id": "t_arcadia",
+      "name": "Willow Creek Apartments",
+      "jurisdiction_id": "j_greyhaven",
+      "project_type": "institutional"
+    },
+    {
+      "project_id": "t_arcadia_p4",
+      "tenant_id": "t_arcadia",
+      "name": "Cedar Ridge Elementary",
+      "jurisdiction_id": "j_port_alder",
+      "project_type": "commercial"
+    },
+    {
+      "project_id": "t_arcadia_p5",
+      "tenant_id": "t_arcadia",
+      "name": "Summit Library Annex",
+      "jurisdiction_id": "j_port_alder",
+      "project_type": "infrastructure"
+    },
+    {
+      "project_id": "t_arcadia_p6",
+      "tenant_id": "t_arcadia",
+      "name": "Elm Street Mixed Use",
+      "jurisdiction_id": "j_riverton",
+      "project_type": "institutional"
+    },
+    {
+      "project_id": "t_meridian_p1",
+      "tenant_id": "t_meridian",
+      "name": "Harbor View Medical Office",
+      "jurisdiction_id": "j_riverton",
+      "project_type": "residential"
+    },
+    {
+      "project_id": "t_meridian_p2",
+      "tenant_id": "t_meridian",
+      "name": "Bayfront Transit Plaza",
+      "jurisdiction_id": "j_port_alder",
+      "project_type": "industrial"
+    },
+    {
+      "project_id": "t_meridian_p3",
+      "tenant_id": "t_meridian",
+      "name": "Oakmont Fire Station 7",
+      "jurisdiction_id": "j_greyhaven",
+      "project_type": "institutional"
+    },
+    {
+      "project_id": "t_meridian_p4",
+      "tenant_id": "t_meridian",
+      "name": "Granite Hills Clinic",
+      "jurisdiction_id": "j_riverton",
+      "project_type": "infrastructure"
+    },
+    {
+      "project_id": "t_meridian_p5",
+      "tenant_id": "t_meridian",
+      "name": "Lakeside Water Treatment",
+      "jurisdiction_id": "j_port_alder",
+      "project_type": "industrial"
+    },
+    {
+      "project_id": "t_meridian_p6",
+      "tenant_id": "t_meridian",
+      "name": "Pinecrest Senior Living",
+      "jurisdiction_id": "j_riverton",
+      "project_type": "residential"
+    }
+  ],
+  "Permit": [
+    {
+      "permit_id": "t_arcadia_p1_building",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p1",
+      "permit_type": "building",
+      "status": "rejected",
+      "submitted_on": "2026-03-25",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s1",
+      "regulation_ids": [
+        "reg_gh_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p1_electrical",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p1",
+      "permit_type": "electrical",
+      "status": "draft",
+      "submitted_on": null,
+      "expires_on": null,
+      "reviewer_id": null,
+      "regulation_ids": [
+        "reg_gh_electrical"
+      ],
+      "required_doc_types": [
+        "electrical_drawing"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p1_fire",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p1",
+      "permit_type": "fire",
+      "status": "submitted",
+      "submitted_on": "2026-06-27",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s1",
+      "regulation_ids": [
+        "reg_gh_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p2_building",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p2",
+      "permit_type": "building",
+      "status": "approved",
+      "submitted_on": "2026-05-27",
+      "expires_on": "2027-05-27",
+      "reviewer_id": "t_arcadia_s1",
+      "regulation_ids": [
+        "reg_rc_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p2_electrical",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p2",
+      "permit_type": "electrical",
+      "status": "under_review",
+      "submitted_on": "2026-04-19",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s1",
+      "regulation_ids": [
+        "reg_rc_electrical"
+      ],
+      "required_doc_types": [
+        "electrical_drawing"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p2_grading",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p2",
+      "permit_type": "grading",
+      "status": "under_review",
+      "submitted_on": "2026-03-11",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s2",
+      "regulation_ids": [
+        "reg_rc_grading"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "geotech_report"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p2_environmental",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p2",
+      "permit_type": "environmental",
+      "status": "rejected",
+      "submitted_on": "2026-09-08",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s2",
+      "regulation_ids": [
+        "reg_rc_environmental"
+      ],
+      "required_doc_types": [
+        "environmental_assessment"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p3_building",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p3",
+      "permit_type": "building",
+      "status": "draft",
+      "submitted_on": null,
+      "expires_on": null,
+      "reviewer_id": null,
+      "regulation_ids": [
+        "reg_gh_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p3_electrical",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p3",
+      "permit_type": "electrical",
+      "status": "approved",
+      "submitted_on": "2026-06-21",
+      "expires_on": "2027-06-21",
+      "reviewer_id": "t_arcadia_s1",
+      "regulation_ids": [
+        "reg_gh_electrical"
+      ],
+      "required_doc_types": [
+        "electrical_drawing"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p3_fire",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p3",
+      "permit_type": "fire",
+      "status": "draft",
+      "submitted_on": null,
+      "expires_on": null,
+      "reviewer_id": null,
+      "regulation_ids": [
+        "reg_gh_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p4_electrical",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p4",
+      "permit_type": "electrical",
+      "status": "rejected",
+      "submitted_on": "2026-01-10",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s2",
+      "regulation_ids": [
+        "reg_pa_electrical"
+      ],
+      "required_doc_types": [
+        "electrical_drawing"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p4_grading",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p4",
+      "permit_type": "grading",
+      "status": "submitted",
+      "submitted_on": "2026-06-22",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s1",
+      "regulation_ids": [
+        "reg_pa_grading"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "geotech_report"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p4_environmental",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p4",
+      "permit_type": "environmental",
+      "status": "expired",
+      "submitted_on": "2026-09-30",
+      "expires_on": "2027-09-30",
+      "reviewer_id": "t_arcadia_s1",
+      "regulation_ids": [
+        "reg_pa_environmental"
+      ],
+      "required_doc_types": [
+        "environmental_assessment"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p5_building",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p5",
+      "permit_type": "building",
+      "status": "expired",
+      "submitted_on": "2026-07-01",
+      "expires_on": "2027-07-01",
+      "reviewer_id": "t_arcadia_s2",
+      "regulation_ids": [
+        "reg_pa_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p5_grading",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p5",
+      "permit_type": "grading",
+      "status": "submitted",
+      "submitted_on": "2026-03-18",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s2",
+      "regulation_ids": [
+        "reg_pa_grading"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "geotech_report"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p5_fire",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p5",
+      "permit_type": "fire",
+      "status": "approved",
+      "submitted_on": "2026-01-14",
+      "expires_on": "2027-01-14",
+      "reviewer_id": "t_arcadia_s1",
+      "regulation_ids": [
+        "reg_pa_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p5_environmental",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p5",
+      "permit_type": "environmental",
+      "status": "expired",
+      "submitted_on": "2026-07-10",
+      "expires_on": "2027-07-10",
+      "reviewer_id": "t_arcadia_s2",
+      "regulation_ids": [
+        "reg_pa_environmental"
+      ],
+      "required_doc_types": [
+        "environmental_assessment"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p6_building",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p6",
+      "permit_type": "building",
+      "status": "rejected",
+      "submitted_on": "2026-09-01",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s2",
+      "regulation_ids": [
+        "reg_rc_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p6_electrical",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p6",
+      "permit_type": "electrical",
+      "status": "submitted",
+      "submitted_on": "2026-08-16",
+      "expires_on": null,
+      "reviewer_id": "t_arcadia_s2",
+      "regulation_ids": [
+        "reg_rc_electrical"
+      ],
+      "required_doc_types": [
+        "electrical_drawing"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p6_grading",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p6",
+      "permit_type": "grading",
+      "status": "approved",
+      "submitted_on": "2026-05-11",
+      "expires_on": "2027-05-11",
+      "reviewer_id": "t_arcadia_s1",
+      "regulation_ids": [
+        "reg_rc_grading"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "geotech_report"
+      ]
+    },
+    {
+      "permit_id": "t_arcadia_p6_fire",
+      "tenant_id": "t_arcadia",
+      "project_id": "t_arcadia_p6",
+      "permit_type": "fire",
+      "status": "draft",
+      "submitted_on": null,
+      "expires_on": null,
+      "reviewer_id": null,
+      "regulation_ids": [
+        "reg_rc_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p1_building",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p1",
+      "permit_type": "building",
+      "status": "rejected",
+      "submitted_on": "2026-04-08",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s2",
+      "regulation_ids": [
+        "reg_rc_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p1_electrical",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p1",
+      "permit_type": "electrical",
+      "status": "under_review",
+      "submitted_on": "2026-02-25",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_rc_electrical"
+      ],
+      "required_doc_types": [
+        "electrical_drawing"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p1_fire",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p1",
+      "permit_type": "fire",
+      "status": "rejected",
+      "submitted_on": "2026-10-12",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_rc_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p1_environmental",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p1",
+      "permit_type": "environmental",
+      "status": "draft",
+      "submitted_on": null,
+      "expires_on": null,
+      "reviewer_id": null,
+      "regulation_ids": [
+        "reg_rc_environmental"
+      ],
+      "required_doc_types": [
+        "environmental_assessment"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p2_building",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p2",
+      "permit_type": "building",
+      "status": "approved",
+      "submitted_on": "2026-07-21",
+      "expires_on": "2027-07-21",
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_pa_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p2_electrical",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p2",
+      "permit_type": "electrical",
+      "status": "expired",
+      "submitted_on": "2026-03-24",
+      "expires_on": "2027-03-24",
+      "reviewer_id": "t_meridian_s2",
+      "regulation_ids": [
+        "reg_pa_electrical"
+      ],
+      "required_doc_types": [
+        "electrical_drawing"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p2_grading",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p2",
+      "permit_type": "grading",
+      "status": "expired",
+      "submitted_on": "2026-02-05",
+      "expires_on": "2027-02-05",
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_pa_grading"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "geotech_report"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p2_fire",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p2",
+      "permit_type": "fire",
+      "status": "approved",
+      "submitted_on": "2026-07-15",
+      "expires_on": "2027-07-15",
+      "reviewer_id": "t_meridian_s2",
+      "regulation_ids": [
+        "reg_pa_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p3_grading",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p3",
+      "permit_type": "grading",
+      "status": "under_review",
+      "submitted_on": "2026-07-29",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_gh_grading"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "geotech_report"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p3_fire",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p3",
+      "permit_type": "fire",
+      "status": "expired",
+      "submitted_on": "2026-08-03",
+      "expires_on": "2027-08-03",
+      "reviewer_id": "t_meridian_s2",
+      "regulation_ids": [
+        "reg_gh_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p3_environmental",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p3",
+      "permit_type": "environmental",
+      "status": "under_review",
+      "submitted_on": "2026-05-13",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_gh_environmental"
+      ],
+      "required_doc_types": [
+        "environmental_assessment"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p4_building",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p4",
+      "permit_type": "building",
+      "status": "approved",
+      "submitted_on": "2026-05-27",
+      "expires_on": "2027-05-27",
+      "reviewer_id": "t_meridian_s2",
+      "regulation_ids": [
+        "reg_rc_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p4_grading",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p4",
+      "permit_type": "grading",
+      "status": "under_review",
+      "submitted_on": "2026-10-03",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_rc_grading"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "geotech_report"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p4_fire",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p4",
+      "permit_type": "fire",
+      "status": "rejected",
+      "submitted_on": "2026-06-01",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_rc_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p4_environmental",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p4",
+      "permit_type": "environmental",
+      "status": "expired",
+      "submitted_on": "2026-01-06",
+      "expires_on": "2027-01-06",
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_rc_environmental"
+      ],
+      "required_doc_types": [
+        "environmental_assessment"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p5_building",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p5",
+      "permit_type": "building",
+      "status": "rejected",
+      "submitted_on": "2026-04-20",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_pa_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p5_electrical",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p5",
+      "permit_type": "electrical",
+      "status": "draft",
+      "submitted_on": null,
+      "expires_on": null,
+      "reviewer_id": null,
+      "regulation_ids": [
+        "reg_pa_electrical"
+      ],
+      "required_doc_types": [
+        "electrical_drawing"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p5_fire",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p5",
+      "permit_type": "fire",
+      "status": "rejected",
+      "submitted_on": "2026-02-23",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s2",
+      "regulation_ids": [
+        "reg_pa_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p5_environmental",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p5",
+      "permit_type": "environmental",
+      "status": "expired",
+      "submitted_on": "2026-08-21",
+      "expires_on": "2027-08-21",
+      "reviewer_id": "t_meridian_s2",
+      "regulation_ids": [
+        "reg_pa_environmental"
+      ],
+      "required_doc_types": [
+        "environmental_assessment"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p6_building",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p6",
+      "permit_type": "building",
+      "status": "expired",
+      "submitted_on": "2026-07-19",
+      "expires_on": "2027-07-19",
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_rc_building"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "structural_calc"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p6_grading",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p6",
+      "permit_type": "grading",
+      "status": "approved",
+      "submitted_on": "2026-03-02",
+      "expires_on": "2027-03-02",
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_rc_grading"
+      ],
+      "required_doc_types": [
+        "site_plan",
+        "geotech_report"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p6_fire",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p6",
+      "permit_type": "fire",
+      "status": "draft",
+      "submitted_on": null,
+      "expires_on": null,
+      "reviewer_id": null,
+      "regulation_ids": [
+        "reg_rc_fire"
+      ],
+      "required_doc_types": [
+        "fire_plan"
+      ]
+    },
+    {
+      "permit_id": "t_meridian_p6_environmental",
+      "tenant_id": "t_meridian",
+      "project_id": "t_meridian_p6",
+      "permit_type": "environmental",
+      "status": "submitted",
+      "submitted_on": "2026-06-25",
+      "expires_on": null,
+      "reviewer_id": "t_meridian_s1",
+      "regulation_ids": [
+        "reg_rc_environmental"
+      ],
+      "required_doc_types": [
+        "environmental_assessment"
+      ]
+    }
+  ],
+  "Inspection": [
+    {
+      "inspection_id": "t_arcadia_p2_building_i1",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p2_building",
+      "inspected_on": "2026-06-16",
+      "result": "passed",
+      "notes": "Passed building inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p2_building_i2",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p2_building",
+      "inspected_on": "2026-07-01",
+      "result": "failed",
+      "notes": "Failed building inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p2_electrical_i1",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p2_electrical",
+      "inspected_on": "2026-05-10",
+      "result": "passed",
+      "notes": "Passed electrical inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p2_electrical_i2",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p2_electrical",
+      "inspected_on": "2026-05-25",
+      "result": "conditional",
+      "notes": "Conditional electrical inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p2_grading_i1",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p2_grading",
+      "inspected_on": "2026-04-02",
+      "result": "passed",
+      "notes": "Passed grading inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p2_grading_i2",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p2_grading",
+      "inspected_on": "2026-04-17",
+      "result": "passed",
+      "notes": "Passed grading inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p2_environmental_i1",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p2_environmental",
+      "inspected_on": "2026-10-01",
+      "result": "passed",
+      "notes": "Passed environmental inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p3_electrical_i1",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p3_electrical",
+      "inspected_on": "2026-07-12",
+      "result": "failed",
+      "notes": "Failed electrical inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p4_environmental_i1",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p4_environmental",
+      "inspected_on": "2026-10-22",
+      "result": "passed",
+      "notes": "Passed environmental inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p5_fire_i1",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p5_fire",
+      "inspected_on": "2026-02-05",
+      "result": "failed",
+      "notes": "Failed fire inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p5_fire_i2",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p5_fire",
+      "inspected_on": "2026-02-20",
+      "result": "failed",
+      "notes": "Failed fire inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p6_building_i1",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p6_building",
+      "inspected_on": "2026-09-21",
+      "result": "conditional",
+      "notes": "Conditional building inspection."
+    },
+    {
+      "inspection_id": "t_arcadia_p6_grading_i1",
+      "tenant_id": "t_arcadia",
+      "permit_id": "t_arcadia_p6_grading",
+      "inspected_on": "2026-06-02",
+      "result": "passed",
+      "notes": "Passed grading inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p1_building_i1",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p1_building",
+      "inspected_on": "2026-04-28",
+      "result": "passed",
+      "notes": "Passed building inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p1_fire_i1",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p1_fire",
+      "inspected_on": "2026-11-03",
+      "result": "conditional",
+      "notes": "Conditional fire inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p1_fire_i2",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p1_fire",
+      "inspected_on": "2026-11-18",
+      "result": "conditional",
+      "notes": "Conditional fire inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p2_grading_i1",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p2_grading",
+      "inspected_on": "2026-02-27",
+      "result": "passed",
+      "notes": "Passed grading inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p2_grading_i2",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p2_grading",
+      "inspected_on": "2026-03-14",
+      "result": "passed",
+      "notes": "Passed grading inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p2_fire_i1",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p2_fire",
+      "inspected_on": "2026-08-07",
+      "result": "passed",
+      "notes": "Passed fire inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p2_fire_i2",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p2_fire",
+      "inspected_on": "2026-08-22",
+      "result": "passed",
+      "notes": "Passed fire inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p3_grading_i1",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p3_grading",
+      "inspected_on": "2026-08-18",
+      "result": "passed",
+      "notes": "Passed grading inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p3_fire_i1",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p3_fire",
+      "inspected_on": "2026-08-24",
+      "result": "passed",
+      "notes": "Passed fire inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p4_building_i1",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p4_building",
+      "inspected_on": "2026-06-16",
+      "result": "passed",
+      "notes": "Passed building inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p4_building_i2",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p4_building",
+      "inspected_on": "2026-07-01",
+      "result": "passed",
+      "notes": "Passed building inspection."
+    },
+    {
+      "inspection_id": "t_meridian_p5_fire_i1",
+      "tenant_id": "t_meridian",
+      "permit_id": "t_meridian_p5_fire",
+      "inspected_on": "2026-03-17",
+      "result": "passed",
+      "notes": "Passed fire inspection."
+    }
+  ],
+  "Stakeholder": [
+    {
+      "stakeholder_id": "t_arcadia_s1",
+      "tenant_id": "t_arcadia",
+      "name": "Sofia Lindqvist",
+      "role": "plan_reviewer"
+    },
+    {
+      "stakeholder_id": "t_arcadia_s2",
+      "tenant_id": "t_arcadia",
+      "name": "Lucas Brennan",
+      "role": "plan_reviewer"
+    },
+    {
+      "stakeholder_id": "t_arcadia_s3",
+      "tenant_id": "t_arcadia",
+      "name": "Daniel Mensah",
+      "role": "permit_coordinator"
+    },
+    {
+      "stakeholder_id": "t_arcadia_s4",
+      "tenant_id": "t_arcadia",
+      "name": "Tomasz Nowak",
+      "role": "contractor"
+    },
+    {
+      "stakeholder_id": "t_arcadia_s5",
+      "tenant_id": "t_arcadia",
+      "name": "Elena Vasquez",
+      "role": "structural_engineer"
+    },
+    {
+      "stakeholder_id": "t_arcadia_s6",
+      "tenant_id": "t_arcadia",
+      "name": "Marcus Hale",
+      "role": "permit_coordinator"
+    },
+    {
+      "stakeholder_id": "t_meridian_s1",
+      "tenant_id": "t_meridian",
+      "name": "Nadia Farouk",
+      "role": "plan_reviewer"
+    },
+    {
+      "stakeholder_id": "t_meridian_s2",
+      "tenant_id": "t_meridian",
+      "name": "Kenji Mori",
+      "role": "plan_reviewer"
+    },
+    {
+      "stakeholder_id": "t_meridian_s3",
+      "tenant_id": "t_meridian",
+      "name": "Owen Pritchard",
+      "role": "permit_coordinator"
+    },
+    {
+      "stakeholder_id": "t_meridian_s4",
+      "tenant_id": "t_meridian",
+      "name": "Amara Okafor",
+      "role": "contractor"
+    },
+    {
+      "stakeholder_id": "t_meridian_s5",
+      "tenant_id": "t_meridian",
+      "name": "Priya Raman",
+      "role": "structural_engineer"
+    },
+    {
+      "stakeholder_id": "t_meridian_s6",
+      "tenant_id": "t_meridian",
+      "name": "Hana Kowalczyk",
+      "role": "permit_coordinator"
+    }
+  ]
+}
