@@ -1,0 +1,64 @@
+# Design decisions
+
+Each decision lists the options, the trade-off and a recommendation. The maintainer decides; the chosen option and the reason are recorded here before the code that depends on it is merged.
+
+| ID | Decision | Status |
+| --- | --- | --- |
+| D1 | Ontology store | Open |
+| D2 | Vector store | Open |
+| D3 | Orchestration framework | Open |
+| D4 | Models used in experiments | Open |
+| D5 | Chat frontend to recommend | Open |
+| D6 | Authentication in the PoC | Open |
+
+## D1: Ontology store
+
+| Option | For | Against |
+| --- | --- | --- |
+| PostgreSQL tables + recursive SQL | One database for objects, vectors and permissions; row-level security per tenant | Multi-hop queries are more verbose than a graph query language |
+| Neo4j | Natural graph queries (Cypher) | Second database to secure and run; Community Edition is GPLv3, so its license must be reviewed for a commercial product |
+| In-memory graph (NetworkX) | Fastest to build | No persistence or tenant isolation; not credible for SaaS |
+
+Recommendation: PostgreSQL. Tenant isolation and permission filters then live in one place, which H5 depends on.
+
+## D2: Vector store
+
+| Option | For | Against |
+| --- | --- | --- |
+| pgvector | Same database as D1; permission filter and vector search in one SQL query | Fewer tuning options at very large scale |
+| Qdrant | Strong filtering, scales well | Permissions must be synchronised across two stores |
+
+Recommendation: pgvector, for the same reason as D1.
+
+## D3: Orchestration framework
+
+| Option | For | Against |
+| --- | --- | --- |
+| LangGraph | Parallel and sequential steps as an explicit graph; checkpoints; human-in-the-loop | Framework lock-in; versions change quickly |
+| Own small workflow runner | Full control, easy to test | More code to maintain |
+
+Recommendation: LangGraph behind a thin interface, so the runner can be replaced without touching agents.
+
+## D4: Models used in experiments
+
+The maintainer has no paid API keys. Experiments need at least two different model families plus one "large" reference model for H3. Options: free tiers of hosted gateways, or open-weight models run on Kaggle or Colab. The choice depends on which accounts and quotas the maintainer actually has; every chosen model's license must allow the intended use.
+
+Decision needed from the maintainer: which providers and models are available.
+
+## D5: Chat frontend to recommend
+
+| Option | For | Against |
+| --- | --- | --- |
+| Open WebUI | Mature, multi-model chat, OpenAI-compatible backends | Recent versions use a custom license with branding conditions; must be checked against the client's white-label plans |
+| LibreChat | Multi-provider, agents, MIT license | Heavier deployment |
+
+Recommendation: decide after reading both current licenses in full; record the finding in `THIRD_PARTY_LICENSES.md`.
+
+## D6: Authentication in the PoC
+
+| Option | For | Against |
+| --- | --- | --- |
+| Microsoft Entra ID (real) | What the client uses | Needs a tenant the maintainer may not have |
+| Local OIDC/JWT issuer mimicking Entra claims | Runs anywhere; tests tenant and role claims | Must be swapped for Entra ID in production |
+
+Recommendation: local issuer with the same claim names as Entra ID (tenant ID, roles), documented as a stand-in.
