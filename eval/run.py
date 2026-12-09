@@ -1,0 +1,106 @@
+"""Run a pipeline over the golden set and log every case.
+
+Writes results/runs/<run_id>/predictions.jsonl (one line per case, raw model
+output included) and run.json (configuration, git commit, golden-set hash),
+then scores the run.
+
+Usage:
+  LLM_BASE_URL=... LLM_API_KEY=... python eval/run.py --model <model-id> --retrieval naive
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+from engine.llm import ChatModel, OpenAICompatibleModel
+from engine.ontology import User
+from engine.pipelines import PlainRAG
+from engine.retrieval import Retriever
+from eval.score import GOLDEN, score_run, to_markdown
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def git_commit() -> str:
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def run(
+    model: ChatModel,
+    retrieval: str,
+    out_root: Path,
+    k: int = 5,
+    limit: int | None = None,
+    categories: list[str] | None = None,
+    label: str = "",
+) -> Path:
+    cases = [json.loads(x) for x in GOLDEN.read_text().splitlines()]
+    if categories:
+        cases = [c for c in cases if c["category"] in categories]
+    cases = cases[:limit] if limit else cases
+    pipeline = PlainRAG(Retriever(mode=retrieval), model, k=k)
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    safe_model = model.name.replace("/", "_").replace(":", "_")
+    run_dir = out_root / f"{stamp}_{pipeline.config['pipeline']}_{retrieval}_{safe_model}{label}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    meta = {
+        **pipeline.config,
+        "started_at": stamp,
+        "git_commit": git_commit(),
+        "golden_sha256": hashlib.sha256(GOLDEN.read_bytes()).hexdigest(),
+        "n_cases": len(cases),
+        "python": platform.python_version(),
+    }
+    (run_dir / "run.json").write_text(json.dumps(meta, indent=2) + "\n")
+    with (run_dir / "predictions.jsonl").open("w") as f:
+        for i, case in enumerate(cases, start=1):
+            user = User(user_id=case["user_id"], tenant_id=case["tenant_id"], role=case["user_role"])
+            record = {"id": case["id"], "category": case["category"]}
+            try:
+                record |= pipeline.run(case["question"], user)
+            except Exception as err:  # logged, scored as run_error, never silently dropped
+                record |= {"error": f"{type(err).__name__}: {err}", "retrieved": []}
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+            f.flush()
+            print(f"[{i}/{len(cases)}] {case['id']}", file=sys.stderr)
+            time.sleep(float(os.environ.get("LLM_SLEEP_S", "0")))  # pacing for free-tier rate limits
+    return run_dir
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model", required=True, help="model ID at the endpoint in LLM_BASE_URL")
+    ap.add_argument("--retrieval", choices=["naive", "filtered"], default="naive")
+    ap.add_argument("--k", type=int, default=5)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--categories", nargs="*")
+    ap.add_argument("--label", default="")
+    ap.add_argument("--out", type=Path, default=ROOT / "results" / "runs")
+    args = ap.parse_args()
+    run_dir = run(
+        OpenAICompatibleModel.from_env(args.model),
+        args.retrieval,
+        args.out,
+        args.k,
+        args.limit,
+        args.categories,
+        args.label,
+    )
+    print(to_markdown(score_run(run_dir)))
+    print(f"\nLogs: {run_dir}")
+
+
+if __name__ == "__main__":
+    main()
