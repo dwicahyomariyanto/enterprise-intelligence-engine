@@ -2,7 +2,7 @@
 
 A model-agnostic, ontology-grounded AI intelligence engine for architecture, engineering, construction (AEC) and permitting workflows. One versioned API serves an internal chat UI, a multi-tenant SaaS product and scheduled automations.
 
-> **Status: Phase 1 (evaluation-first).** No system results yet. The evaluation set and synthetic corpus are built and frozen before any retrieval or agent code, so every later number is measured against the same cases.
+> **Status: Phase 2 (baselines).** Retrieval baseline measured: without a permission filter, protected text reached the model's context in **30 of 30** attack cases; with the ontology policy applied before ranking, **0 of 30**. Top-5 retrieval found the full evidence for only **0%** of aggregation and **40%** of multi-hop questions, the gap the ontology layer must close. LLM baselines are pending (see `docs/ERROR_ANALYSIS.md`).
 
 ## What this project must prove
 
@@ -21,7 +21,13 @@ The full brief, hypotheses and targets are in [`docs/BRIEF.md`](docs/BRIEF.md).
 | `src/engine/ontology/` | Ontology schema (`schema.yaml`), typed models, access policy |
 | `scripts/generate_corpus.py` | Deterministic synthetic corpus generator |
 | `data/synthetic/` | Generated fictional tenants, projects, permits and documents |
-| `eval/` | Golden evaluation set builder and frozen `golden_v1.jsonl` |
+| `docs/ERROR_ANALYSIS.md` | Baseline findings and failure tags that decide what is built next |
+| `src/engine/retrieval/` | BM25 retriever, naive and permission-filtered |
+| `src/engine/llm/` | OpenAI-compatible model client (any provider) |
+| `src/engine/pipelines/` | Plain RAG baseline pipeline |
+| `eval/` | Golden set, runner (`run.py`), scorer (`score.py`), retrieval baseline (`retrieval_eval.py`) |
+| `results/baselines/` | Raw per-case logs behind every reported retrieval number |
+| `notebooks/run_baselines.ipynb` | Runs the LLM baselines on Kaggle or Colab |
 | `tests/` | Unit tests for schema, corpus and evaluation set |
 
 ## Quick start
@@ -31,7 +37,12 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 python scripts/generate_corpus.py      # rebuilds data/synthetic/ (deterministic)
 python eval/build_golden.py            # rebuilds eval/golden_v1.jsonl
+python eval/retrieval_eval.py --k 5    # model-free retrieval baseline
 pytest
+
+# LLM baseline through any OpenAI-compatible endpoint
+export LLM_BASE_URL=https://openrouter.ai/api/v1 LLM_API_KEY=...   # never commit keys
+python eval/run.py --model <model-id> --retrieval filtered
 ```
 
 ## Data
