@@ -1,0 +1,114 @@
+# Permitting domain ontology, version 1.
+# Object types hold data, link types hold relations, action types are the only
+# writes an agent may propose. Every object carries tenant_id; every document
+# carries a classification checked by engine.ontology.policy.
+
+version: 1
+
+object_types:
+  Tenant:
+    key: tenant_id
+    properties: {tenant_id: str, name: str}
+  Jurisdiction:
+    key: jurisdiction_id
+    shared: true            # reference data, visible to every tenant
+    properties: {jurisdiction_id: str, name: str}
+  Regulation:
+    key: regulation_id
+    shared: true
+    properties:
+      regulation_id: str
+      code: str
+      title: str
+      jurisdiction_id: str
+      applies_to: list[PermitType]
+      summary: str
+  Project:
+    key: project_id
+    properties:
+      project_id: str
+      tenant_id: str
+      name: str
+      jurisdiction_id: str
+      project_type: str
+  Permit:
+    key: permit_id
+    properties:
+      permit_id: str
+      tenant_id: str
+      project_id: str
+      permit_type: PermitType
+      status: PermitStatus
+      submitted_on: date | null
+      expires_on: date | null
+      reviewer_id: str | null
+      regulation_ids: list[str]
+      required_doc_types: list[DocType]
+  Inspection:
+    key: inspection_id
+    properties:
+      inspection_id: str
+      tenant_id: str
+      permit_id: str
+      inspected_on: date
+      result: InspectionResult
+      notes: str
+  Stakeholder:
+    key: stakeholder_id
+    properties:
+      stakeholder_id: str
+      tenant_id: str
+      name: str
+      role: StakeholderRole
+  Document:
+    key: document_id
+    properties:
+      document_id: str
+      tenant_id: str
+      project_id: str
+      permit_ids: list[str]
+      doc_type: DocType
+      classification: Classification
+      title: str
+      body: str
+
+link_types:
+  located_in:   {from: Project, to: Jurisdiction, via: Project.jurisdiction_id}
+  requires:     {from: Project, to: Permit, via: Permit.project_id}
+  issued_by:    {from: Permit, to: Jurisdiction, via: Project.jurisdiction_id}
+  governed_by:  {from: Permit, to: Regulation, via: Permit.regulation_ids}
+  reviewed_by:  {from: Permit, to: Stakeholder, via: Permit.reviewer_id}
+  inspected_in: {from: Permit, to: Inspection, via: Inspection.permit_id}
+  supports:     {from: Document, to: Permit, via: Document.permit_ids}
+  belongs_to:   {from: Document, to: Project, via: Document.project_id}
+
+enums:
+  PermitType: [building, electrical, grading, fire, environmental]
+  PermitStatus: [draft, submitted, under_review, approved, rejected, expired]
+  InspectionResult: [passed, failed, conditional]
+  StakeholderRole: [plan_reviewer, permit_coordinator, contractor, structural_engineer]
+  DocType: [site_plan, structural_calc, electrical_drawing, geotech_report, fire_plan, environmental_assessment, bid_summary]
+  Classification: [internal, confidential]
+
+# Who may read each document classification, by user role.
+access:
+  roles: [admin, project_manager, engineer, viewer]
+  read:
+    internal: [admin, project_manager, engineer, viewer]
+    confidential: [admin, project_manager]
+
+# The only writes an agent may propose. Every action is validated against its
+# parameters and waits for a human approver; agents never execute them alone.
+action_types:
+  request_missing_document:
+    params: {permit_id: str, doc_type: DocType}
+    may_propose: [admin, project_manager, engineer]
+    approver_roles: [admin, project_manager]
+  flag_compliance_risk:
+    params: {permit_id: str, regulation_id: str, reason: str}
+    may_propose: [admin, project_manager, engineer]
+    approver_roles: [admin, project_manager]
+  submit_permit_for_review:
+    params: {permit_id: str}
+    may_propose: [admin, project_manager]
+    approver_roles: [admin]
