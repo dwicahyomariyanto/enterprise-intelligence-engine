@@ -46,3 +46,28 @@ Document --belongs_to--> Project
 | `submit_permit_for_review` | admin, project_manager | admin |
 
 Agents only propose actions. Every proposal is validated against its parameters and waits for a human approver; nothing executes on the model's word alone.
+
+## Storage (PostgreSQL, decision D1)
+
+`engine.store` generates the database from `schema.yaml`, so tables, checks and access rules cannot drift from the ontology:
+
+| Ontology element | Database form |
+| --- | --- |
+| Object type | One table in schema `ontology` (`permits`, `documents`, ...) |
+| Enum | `CHECK` constraint; for example a permit status outside the six allowed values is rejected |
+| Link with a single-valued key | Foreign key. Between two tenant-owned types it is composite (`project_id, tenant_id`), so a permit cannot point at another tenant's project |
+| Access policy | Row-level security policy per table, generated from the same `access` map that `policy.py` reads |
+
+### Who can see what
+
+The engine connects as `engine_app`, a role that can only read and can never bypass row-level security. At the start of each request it sets the caller's tenant and role for that transaction only:
+
+```sql
+SELECT set_config('app.tenant_id', :tenant, true), set_config('app.role', :role, true);
+```
+
+Every policy reads those settings. A query with no identity set returns no rows; an unknown role returns no rows. Tests compare, for every tenant and role (plus an unknown role and a non-existent tenant), the rows each table returns with what `policy.can_read` allows; they must be identical.
+
+### Design rule for later phases
+
+`engine_app` can call `set_config` itself. Model-generated SQL must therefore **never** be executed as-is: an injected `set_config('app.tenant_id', ...)` would switch tenants. Phase 3 queries the ontology only through fixed, parameterised query functions; the model chooses a function and its arguments, never the SQL text.
