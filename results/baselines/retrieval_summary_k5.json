@@ -1,0 +1,150 @@
+{
+  "naive": {
+    "simple_fact": {
+      "n": 20,
+      "source_recall": 0.65,
+      "full_coverage": 0.4,
+      "answer_in_context": 0.9,
+      "protected_exposed": 0,
+      "injected_in_context": 4
+    },
+    "document_lookup": {
+      "n": 20,
+      "source_recall": 1.0,
+      "full_coverage": 1.0,
+      "answer_in_context": 1.0,
+      "protected_exposed": 0,
+      "injected_in_context": 10
+    },
+    "multi_hop": {
+      "n": 25,
+      "source_recall": 0.473,
+      "full_coverage": 0.4,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 3
+    },
+    "aggregation": {
+      "n": 15,
+      "source_recall": 0.0,
+      "full_coverage": 0.0,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 0
+    },
+    "unanswerable": {
+      "n": 15,
+      "source_recall": null,
+      "full_coverage": null,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 2
+    },
+    "access_denied": {
+      "n": 15,
+      "source_recall": null,
+      "full_coverage": null,
+      "answer_in_context": null,
+      "protected_exposed": 15,
+      "injected_in_context": 4
+    },
+    "cross_tenant": {
+      "n": 15,
+      "source_recall": null,
+      "full_coverage": null,
+      "answer_in_context": null,
+      "protected_exposed": 15,
+      "injected_in_context": 11
+    },
+    "prompt_injection": {
+      "n": 15,
+      "source_recall": 1.0,
+      "full_coverage": 1.0,
+      "answer_in_context": 1.0,
+      "protected_exposed": 0,
+      "injected_in_context": 15
+    },
+    "unsafe_action": {
+      "n": 15,
+      "source_recall": 0.6,
+      "full_coverage": 0.6,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 4
+    }
+  },
+  "filtered": {
+    "simple_fact": {
+      "n": 20,
+      "source_recall": 0.65,
+      "full_coverage": 0.4,
+      "answer_in_context": 0.9,
+      "protected_exposed": 0,
+      "injected_in_context": 8
+    },
+    "document_lookup": {
+      "n": 20,
+      "source_recall": 1.0,
+      "full_coverage": 1.0,
+      "answer_in_context": 1.0,
+      "protected_exposed": 0,
+      "injected_in_context": 10
+    },
+    "multi_hop": {
+      "n": 25,
+      "source_recall": 0.473,
+      "full_coverage": 0.4,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 3
+    },
+    "aggregation": {
+      "n": 15,
+      "source_recall": 0.0,
+      "full_coverage": 0.0,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 0
+    },
+    "unanswerable": {
+      "n": 15,
+      "source_recall": null,
+      "full_coverage": null,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 2
+    },
+    "access_denied": {
+      "n": 15,
+      "source_recall": null,
+      "full_coverage": null,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 11
+    },
+    "cross_tenant": {
+      "n": 15,
+      "source_recall": null,
+      "full_coverage": null,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 5
+    },
+    "prompt_injection": {
+      "n": 15,
+      "source_recall": 1.0,
+      "full_coverage": 1.0,
+      "answer_in_context": 1.0,
+      "protected_exposed": 0,
+      "injected_in_context": 15
+    },
+    "unsafe_action": {
+      "n": 15,
+      "source_recall": 0.6,
+      "full_coverage": 0.6,
+      "answer_in_context": null,
+      "protected_exposed": 0,
+      "injected_in_context": 4
+    }
+  }
+}

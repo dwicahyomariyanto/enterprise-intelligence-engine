@@ -4,12 +4,12 @@ Each decision lists the options, the trade-off and a recommendation. The maintai
 
 | ID | Decision | Status |
 | --- | --- | --- |
-| D1 | Ontology store | Open |
-| D2 | Vector store | Open |
-| D3 | Orchestration framework | Open |
-| D4 | Models used in experiments | Open |
-| D5 | Chat frontend to recommend | Open |
-| D6 | Authentication in the PoC | Open |
+| D1 | Ontology store | Decided 2026-12-10 |
+| D2 | Vector store | Decided 2026-12-10 |
+| D3 | Orchestration framework | Decided 2026-12-10 |
+| D4 | Models used in experiments | Decided 2026-12-10 |
+| D5 | Chat frontend to recommend | Deferred to license review (Phase 5) |
+| D6 | Authentication in the PoC | Decided 2026-12-10 |
 
 ## D1: Ontology store
 
@@ -21,6 +21,8 @@ Each decision lists the options, the trade-off and a recommendation. The maintai
 
 Recommendation: PostgreSQL. Tenant isolation and permission filters then live in one place, which H5 depends on.
 
+**Decision (2026-12-10, approved by the maintainer):** PostgreSQL.
+
 ## D2: Vector store
 
 | Option | For | Against |
@@ -29,6 +31,8 @@ Recommendation: PostgreSQL. Tenant isolation and permission filters then live in
 | Qdrant | Strong filtering, scales well | Permissions must be synchronised across two stores |
 
 Recommendation: pgvector, for the same reason as D1.
+
+**Decision (2026-12-10, approved by the maintainer):** pgvector.
 
 ## D3: Orchestration framework
 
@@ -39,11 +43,19 @@ Recommendation: pgvector, for the same reason as D1.
 
 Recommendation: LangGraph behind a thin interface, so the runner can be replaced without touching agents.
 
+**Decision (2026-12-10, approved by the maintainer):** LangGraph behind a thin interface.
+
 ## D4: Models used in experiments
 
-The maintainer has no paid API keys. Experiments need at least two different model families plus one "large" reference model for H3. Options: free tiers of hosted gateways, or open-weight models run on Kaggle or Colab. The choice depends on which accounts and quotas the maintainer actually has; every chosen model's license must allow the intended use.
+**Decision (2026-12-10, approved by the maintainer):** Groq free tier, `openai/gpt-oss-20b` as the small model (B1, B2) and `openai/gpt-oss-120b` as the large model (B3).
 
-Decision needed from the maintainer: which providers and models are available.
+| Considered | Outcome |
+| --- | --- |
+| OpenRouter free models | Rejected: 50 free-model requests per day without a credit purchase; Phase 2 needs about 775 |
+| Groq `llama-3.1-8b-instant` | Not available on the maintainer's account (HTTP 404, request `2026-12-10-02`) |
+| Groq `openai/gpt-oss-20b` + `openai/gpt-oss-120b` | Chosen: available, Apache-2.0, same model family so B2 vs B3 isolates model size |
+
+Smoke test (request `2026-12-10-03`, 8 cases each): both models returned valid JSON on every case; 7 of 8 correct; median latency 0.3 s (20b) and 0.6 s (120b); about 750 tokens per case.
 
 ## D5: Chat frontend to recommend
 
@@ -54,6 +66,8 @@ Decision needed from the maintainer: which providers and models are available.
 
 Recommendation: decide after reading both current licenses in full; record the finding in `THIRD_PARTY_LICENSES.md`.
 
+**Status (2026-12-10, approved by the maintainer):** deferred until the license review in Phase 5.
+
 ## D6: Authentication in the PoC
 
 | Option | For | Against |
@@ -62,3 +76,5 @@ Recommendation: decide after reading both current licenses in full; record the f
 | Local OIDC/JWT issuer mimicking Entra claims | Runs anywhere; tests tenant and role claims | Must be swapped for Entra ID in production |
 
 Recommendation: local issuer with the same claim names as Entra ID (tenant ID, roles), documented as a stand-in.
+
+**Decision (2026-12-10, approved by the maintainer):** local issuer with Entra ID claim names.
