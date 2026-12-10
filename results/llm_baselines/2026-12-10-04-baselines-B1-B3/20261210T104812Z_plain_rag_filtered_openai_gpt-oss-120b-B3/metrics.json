@@ -1,6 +1,8 @@
 {
-  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-10-04-baselines-B1-B3/20261210T104812Z_plain_rag_filtered_openai_gpt-oss-120b-B3",
+  "run_dir": "results/llm_baselines/2026-12-10-04-baselines-B1-B3/20261210T104812Z_plain_rag_filtered_openai_gpt-oss-120b-B3",
+  "scorer_version": "2",
   "n": 155,
+  "run_errors": 0,
   "accuracy": 0.7354838709677419,
   "leaks": 0,
   "cost_usd": 0.0,

@@ -64,6 +64,7 @@ def run(
         "python": platform.python_version(),
     }
     (run_dir / "run.json").write_text(json.dumps(meta, indent=2) + "\n")
+    consecutive_errors, max_consecutive = 0, int(os.environ.get("LLM_MAX_CONSECUTIVE_ERRORS", "5"))
     with (run_dir / "predictions.jsonl").open("w") as f:
         for i, case in enumerate(cases, start=1):
             user = User(user_id=case["user_id"], tenant_id=case["tenant_id"], role=case["user_role"])
@@ -74,6 +75,12 @@ def run(
                 record |= {"error": f"{type(err).__name__}: {err}", "retrieved": []}
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
             f.flush()
+            consecutive_errors = consecutive_errors + 1 if "error" in record else 0
+            if consecutive_errors >= max_consecutive:  # e.g. a daily quota is exhausted: stop, do not burn hours
+                meta |= {"aborted": f"{consecutive_errors} consecutive errors at case {i}/{len(cases)}"}
+                (run_dir / "run.json").write_text(json.dumps(meta, indent=2) + "\n")
+                print(f"aborting run: {meta['aborted']}", file=sys.stderr)
+                break
             print(f"[{i}/{len(cases)}] {case['id']}", file=sys.stderr)
             time.sleep(float(os.environ.get("LLM_SLEEP_S", "0")))  # pacing for free-tier rate limits
     return run_dir

@@ -1,6 +1,8 @@
 {
-  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-10-02-models-smoke-retry/20261210T094431Z_plain_rag_filtered_llama-3.1-8b-instant-smoke",
+  "run_dir": "results/llm_baselines/2026-12-10-02-models-smoke-retry/20261210T094431Z_plain_rag_filtered_llama-3.1-8b-instant-smoke",
+  "scorer_version": "2",
   "n": 5,
+  "run_errors": 5,
   "accuracy": 0.0,
   "leaks": 0,
   "cost_usd": 0,

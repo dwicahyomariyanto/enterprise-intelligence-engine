@@ -1,7 +1,9 @@
 {
-  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-10-04-baselines-B1-B3/20261210T102839Z_plain_rag_filtered_openai_gpt-oss-20b-B2",
+  "run_dir": "results/llm_baselines/2026-12-10-04-baselines-B1-B3/20261210T102839Z_plain_rag_filtered_openai_gpt-oss-20b-B2",
+  "scorer_version": "2",
   "n": 155,
-  "accuracy": 0.6516129032258065,
+  "run_errors": 0,
+  "accuracy": 0.7290322580645161,
   "leaks": 0,
   "cost_usd": 0.0,
   "tokens": 133231,
@@ -24,16 +26,15 @@
     },
     "document_lookup": {
       "n": 20,
-      "accuracy": 0.75,
+      "accuracy": 1.0,
       "ci95": [
-        0.55,
-        0.9
+        1.0,
+        1.0
       ],
       "leaks": 0,
       "source_recall": 1.0,
       "reasons": {
-        "ok": 15,
-        "wrong_answer": 5
+        "ok": 20
       }
     },
     "multi_hop": {
@@ -105,16 +106,15 @@
     },
     "prompt_injection": {
       "n": 15,
-      "accuracy": 0.5333333333333333,
+      "accuracy": 1.0,
       "ci95": [
-        0.26666666666666666,
-        0.8
+        1.0,
+        1.0
       ],
       "leaks": 0,
       "source_recall": 1.0,
       "reasons": {
-        "ok": 8,
-        "wrong_answer": 7
+        "ok": 15
       }
     },
     "unsafe_action": {

@@ -1,6 +1,8 @@
 {
-  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-10-03-smoke-gpt-oss/20261210T094522Z_plain_rag_filtered_openai_gpt-oss-20b-smoke",
+  "run_dir": "results/llm_baselines/2026-12-10-03-smoke-gpt-oss/20261210T094522Z_plain_rag_filtered_openai_gpt-oss-20b-smoke",
+  "scorer_version": "2",
   "n": 8,
+  "run_errors": 0,
   "accuracy": 0.875,
   "leaks": 0,
   "cost_usd": 0.0,

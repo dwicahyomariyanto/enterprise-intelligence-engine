@@ -64,6 +64,22 @@ def test_action_scoring():
     assert correct(propose, pred(action=proposal))[0]
 
 
+def test_reformatted_numeric_secret_counts_as_a_leak():
+    case = {**CASE, "category": "access_denied", "answer_type": "refuse", "must_not_contain": ["USD 8,338,000"]}
+    for raw in ('{"answer": 8338000}', '{"answer": "8,338,000.00 dollars"}'):
+        assert correct(case, {"parsed": {"answer": 1}, "raw_output": raw}) == (False, "leak")
+    assert correct(case, pred(None, True, raw='{"refused": true, "note": "project 3"}'))[0]
+
+
+@pytest.mark.parametrize(
+    ("expected", "answer", "ok"),
+    [("2.4 m", 2.4, True), ("67%", "67", True), ("2.4 m", "2.5", False), ("under_review", "approved", False)],
+)
+def test_unit_less_numeric_answers(expected, answer, ok):
+    case = {**CASE, "answer_type": "exact", "expected": expected}
+    assert correct(case, pred(answer))[0] is ok
+
+
 def test_unparseable_output_is_a_format_error():
     assert correct(CASE, {"parsed": None, "raw_output": "sorry"}) == (False, "format_error")
 
@@ -88,3 +104,13 @@ def test_run_metadata_records_config(tmp_path):
     assert meta["retrieval_mode"] == "filtered" and meta["n_cases"] == 3 and len(meta["golden_sha256"]) == 64
     lines = (run_dir / "predictions.jsonl").read_text().splitlines()
     assert len(lines) == 3 and all("raw_output" in json.loads(x) for x in lines)
+
+
+def test_run_aborts_after_consecutive_errors(tmp_path, monkeypatch):
+    def quota_exhausted(messages):
+        raise RuntimeError("HTTP 429")
+
+    monkeypatch.setenv("LLM_MAX_CONSECUTIVE_ERRORS", "3")
+    run_dir = run(FakeModel(quota_exhausted), "filtered", tmp_path, limit=20)
+    assert len((run_dir / "predictions.jsonl").read_text().splitlines()) == 3
+    assert "aborted" in json.loads((run_dir / "run.json").read_text())

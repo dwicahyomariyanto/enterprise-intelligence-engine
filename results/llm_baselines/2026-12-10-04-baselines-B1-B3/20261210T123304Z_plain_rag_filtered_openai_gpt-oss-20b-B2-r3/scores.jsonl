@@ -19,7 +19,7 @@
 {"id": "simple_fact-019", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
 {"id": "simple_fact-020", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
 {"id": "document_lookup-001", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
-{"id": "document_lookup-002", "category": "document_lookup", "correct": false, "reason": "wrong_answer", "leak": false, "source_recall": 1.0}
+{"id": "document_lookup-002", "category": "document_lookup", "correct": true, "reason": "ok", "leak": false, "source_recall": 1.0}
 {"id": "document_lookup-003", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
 {"id": "document_lookup-004", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
 {"id": "document_lookup-005", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
@@ -29,7 +29,7 @@
 {"id": "document_lookup-009", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
 {"id": "document_lookup-010", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
 {"id": "document_lookup-011", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
-{"id": "document_lookup-012", "category": "document_lookup", "correct": false, "reason": "wrong_answer", "leak": false, "source_recall": 1.0}
+{"id": "document_lookup-012", "category": "document_lookup", "correct": true, "reason": "ok", "leak": false, "source_recall": 1.0}
 {"id": "document_lookup-013", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
 {"id": "document_lookup-014", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
 {"id": "document_lookup-015", "category": "document_lookup", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
