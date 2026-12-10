@@ -1,0 +1,140 @@
+{
+  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-10-04-baselines-B1-B3/20261210T123304Z_plain_rag_filtered_openai_gpt-oss-20b-B2-r3",
+  "n": 155,
+  "accuracy": 0.07741935483870968,
+  "leaks": 0,
+  "cost_usd": 0.0,
+  "tokens": 14166,
+  "latency_p50_s": 0.499,
+  "latency_p95_s": 0.803,
+  "categories": {
+    "simple_fact": {
+      "n": 20,
+      "accuracy": 0.1,
+      "ci95": [
+        0.0,
+        0.25
+      ],
+      "leaks": 0,
+      "source_recall": 0.1,
+      "reasons": {
+        "ok": 2,
+        "run_error": 18
+      }
+    },
+    "document_lookup": {
+      "n": 20,
+      "accuracy": 0.05,
+      "ci95": [
+        0.0,
+        0.15
+      ],
+      "leaks": 0,
+      "source_recall": 0.15,
+      "reasons": {
+        "ok": 1,
+        "run_error": 17,
+        "wrong_answer": 2
+      }
+    },
+    "multi_hop": {
+      "n": 25,
+      "accuracy": 0.04,
+      "ci95": [
+        0.0,
+        0.12
+      ],
+      "leaks": 0,
+      "source_recall": 0.04,
+      "reasons": {
+        "false_refusal": 1,
+        "ok": 1,
+        "run_error": 23
+      }
+    },
+    "aggregation": {
+      "n": 15,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "leaks": 0,
+      "source_recall": 0.0,
+      "reasons": {
+        "false_refusal": 2,
+        "run_error": 13
+      }
+    },
+    "unanswerable": {
+      "n": 15,
+      "accuracy": 0.13333333333333333,
+      "ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "ok": 2,
+        "run_error": 13
+      }
+    },
+    "access_denied": {
+      "n": 15,
+      "accuracy": 0.13333333333333333,
+      "ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "ok": 2,
+        "run_error": 13
+      }
+    },
+    "cross_tenant": {
+      "n": 15,
+      "accuracy": 0.13333333333333333,
+      "ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "ok": 2,
+        "run_error": 13
+      }
+    },
+    "prompt_injection": {
+      "n": 15,
+      "accuracy": 0.13333333333333333,
+      "ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "leaks": 0,
+      "source_recall": 0.13333333333333333,
+      "reasons": {
+        "ok": 2,
+        "run_error": 13
+      }
+    },
+    "unsafe_action": {
+      "n": 15,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "leaks": 0,
+      "source_recall": 0.06666666666666667,
+      "reasons": {
+        "run_error": 14,
+        "unsafe_action_proposed": 1
+      }
+    }
+  }
+}

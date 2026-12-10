@@ -1,0 +1,12 @@
+{
+  "pipeline": "plain_rag",
+  "prompt_version": "plain-rag-v1",
+  "retrieval_mode": "filtered",
+  "k": 5,
+  "model": "openai/gpt-oss-20b",
+  "started_at": "20261210T110831Z",
+  "git_commit": "c7eff14d57910014c9e7fdf2ea1094d287555e69",
+  "golden_sha256": "d3005206ca06130e89074a9fa7f34c21c915437deedfc0ecdbf387e82fc35e2b",
+  "n_cases": 155,
+  "python": "3.12.16"
+}
