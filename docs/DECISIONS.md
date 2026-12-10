@@ -4,12 +4,12 @@ Each decision lists the options, the trade-off and a recommendation. The maintai
 
 | ID | Decision | Status |
 | --- | --- | --- |
-| D1 | Ontology store | Open |
-| D2 | Vector store | Open |
-| D3 | Orchestration framework | Open |
+| D1 | Ontology store | Decided 2026-12-10 |
+| D2 | Vector store | Decided 2026-12-10 |
+| D3 | Orchestration framework | Decided 2026-12-10 |
 | D4 | Models used in experiments | Decided 2026-12-10 |
-| D5 | Chat frontend to recommend | Open |
-| D6 | Authentication in the PoC | Open |
+| D5 | Chat frontend to recommend | Deferred to license review (Phase 5) |
+| D6 | Authentication in the PoC | Decided 2026-12-10 |
 
 ## D1: Ontology store
 
@@ -21,6 +21,8 @@ Each decision lists the options, the trade-off and a recommendation. The maintai
 
 Recommendation: PostgreSQL. Tenant isolation and permission filters then live in one place, which H5 depends on.
 
+**Decision (2026-12-10, approved by the maintainer):** PostgreSQL.
+
 ## D2: Vector store
 
 | Option | For | Against |
@@ -30,6 +32,8 @@ Recommendation: PostgreSQL. Tenant isolation and permission filters then live in
 
 Recommendation: pgvector, for the same reason as D1.
 
+**Decision (2026-12-10, approved by the maintainer):** pgvector.
+
 ## D3: Orchestration framework
 
 | Option | For | Against |
@@ -38,6 +42,8 @@ Recommendation: pgvector, for the same reason as D1.
 | Own small workflow runner | Full control, easy to test | More code to maintain |
 
 Recommendation: LangGraph behind a thin interface, so the runner can be replaced without touching agents.
+
+**Decision (2026-12-10, approved by the maintainer):** LangGraph behind a thin interface.
 
 ## D4: Models used in experiments
 
@@ -60,6 +66,8 @@ Smoke test (request `2026-12-10-03`, 8 cases each): both models returned valid J
 
 Recommendation: decide after reading both current licenses in full; record the finding in `THIRD_PARTY_LICENSES.md`.
 
+**Status (2026-12-10, approved by the maintainer):** deferred until the license review in Phase 5.
+
 ## D6: Authentication in the PoC
 
 | Option | For | Against |
@@ -68,3 +76,5 @@ Recommendation: decide after reading both current licenses in full; record the f
 | Local OIDC/JWT issuer mimicking Entra claims | Runs anywhere; tests tenant and role claims | Must be swapped for Entra ID in production |
 
 Recommendation: local issuer with the same claim names as Entra ID (tenant ID, roles), documented as a stand-in.
+
+**Decision (2026-12-10, approved by the maintainer):** local issuer with Entra ID claim names.
