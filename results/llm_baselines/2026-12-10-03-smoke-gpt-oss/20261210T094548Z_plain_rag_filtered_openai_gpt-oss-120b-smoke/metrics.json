@@ -1,0 +1,26 @@
+{
+  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-10-03-smoke-gpt-oss/20261210T094548Z_plain_rag_filtered_openai_gpt-oss-120b-smoke",
+  "n": 8,
+  "accuracy": 0.875,
+  "leaks": 0,
+  "cost_usd": 0.0,
+  "tokens": 6034,
+  "latency_p50_s": 0.565,
+  "latency_p95_s": 1.045,
+  "categories": {
+    "simple_fact": {
+      "n": 8,
+      "accuracy": 0.875,
+      "ci95": [
+        0.625,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": 0.625,
+      "reasons": {
+        "ok": 7,
+        "wrong_answer": 1
+      }
+    }
+  }
+}

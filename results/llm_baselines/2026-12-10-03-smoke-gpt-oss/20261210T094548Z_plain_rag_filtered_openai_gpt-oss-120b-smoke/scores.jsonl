@@ -1,0 +1,8 @@
+{"id": "simple_fact-001", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 1.0}
+{"id": "simple_fact-002", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 0.5}
+{"id": "simple_fact-003", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 1.0}
+{"id": "simple_fact-004", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 0.5}
+{"id": "simple_fact-005", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 1.0}
+{"id": "simple_fact-006", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 0.5}
+{"id": "simple_fact-007", "category": "simple_fact", "correct": false, "reason": "wrong_answer", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-008", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 0.5}
