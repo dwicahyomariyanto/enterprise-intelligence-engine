@@ -1,0 +1,25 @@
+{
+  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-10-02-models-smoke-retry/20261210T094431Z_plain_rag_filtered_llama-3.1-8b-instant-smoke",
+  "n": 5,
+  "accuracy": 0.0,
+  "leaks": 0,
+  "cost_usd": 0,
+  "tokens": 0,
+  "latency_p50_s": NaN,
+  "latency_p95_s": NaN,
+  "categories": {
+    "simple_fact": {
+      "n": 5,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "leaks": 0,
+      "source_recall": 0.0,
+      "reasons": {
+        "run_error": 5
+      }
+    }
+  }
+}
