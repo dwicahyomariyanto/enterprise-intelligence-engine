@@ -16,6 +16,9 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Protocol
 
+# Some API gateways reject the default "Python-urllib" user agent with HTTP 403.
+USER_AGENT = "enterprise-intelligence-engine/0.1 (+https://github.com/dwicahyomariyanto/enterprise-intelligence-engine)"
+
 
 @dataclass(frozen=True)
 class Completion:
@@ -66,7 +69,11 @@ class OpenAICompatibleModel:
         req = urllib.request.Request(
             self.base_url.rstrip("/") + "/chat/completions",
             data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.api_key}"},
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self.api_key}",
+                "User-Agent": USER_AGENT,
+            },
         )
         delay = 2.0
         for attempt in range(self.max_retries + 1):
@@ -77,7 +84,8 @@ class OpenAICompatibleModel:
                 break
             except urllib.error.HTTPError as err:
                 if err.code not in (429, 500, 502, 503, 504) or attempt == self.max_retries:
-                    raise
+                    body = err.read().decode(errors="replace")[:300]
+                    raise RuntimeError(f"HTTP {err.code} from {self.base_url}: {body}") from err
             except (urllib.error.URLError, TimeoutError):
                 if attempt == self.max_retries:
                     raise

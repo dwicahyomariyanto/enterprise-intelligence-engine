@@ -24,10 +24,12 @@ from __future__ import annotations
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 from engine.llm import OpenAICompatibleModel
+from engine.llm.client import USER_AGENT
 from eval.run import run
 from eval.score import score_run, to_markdown
 
@@ -35,7 +37,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def list_models(base_url: str, api_key: str) -> list[str]:
-    req = urllib.request.Request(base_url.rstrip("/") + "/models", headers={"Authorization": f"Bearer {api_key}"})
+    req = urllib.request.Request(
+        base_url.rstrip("/") + "/models",
+        headers={"Authorization": f"Bearer {api_key}", "User-Agent": USER_AGENT},
+    )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read())
     return sorted(m["id"] for m in data.get("data", []))
@@ -51,9 +56,14 @@ def main(path: Path) -> int:
     out.mkdir(parents=True, exist_ok=True)
     os.environ["LLM_SLEEP_S"] = str(request.get("sleep_s", 0))
     if request.get("list_models"):
-        models = list_models(request["base_url"], api_key)
-        (out / "models.json").write_text(json.dumps(models, indent=2) + "\n")
-        print(f"{len(models)} models available")
+        try:
+            models = list_models(request["base_url"], api_key)
+            (out / "models.json").write_text(json.dumps(models, indent=2) + "\n")
+            print(f"{len(models)} models available")
+        except urllib.error.HTTPError as err:  # keep going: the runs may still work
+            body = err.read().decode(errors="replace")[:300]
+            (out / "models_error.txt").write_text(f"HTTP {err.code}: {body}\n")
+            print(f"model listing failed: HTTP {err.code}: {body}", file=sys.stderr)
     report = []
     for spec in request.get("runs", []):
         model = OpenAICompatibleModel(
