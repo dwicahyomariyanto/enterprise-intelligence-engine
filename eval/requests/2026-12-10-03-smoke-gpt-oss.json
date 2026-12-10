@@ -1,0 +1,10 @@
+{
+  "base_url": "https://api.groq.com/openai/v1",
+  "list_models": false,
+  "sleep_s": 3,
+  "json_mode": true,
+  "runs": [
+    {"model": "openai/gpt-oss-20b", "retrieval": "filtered", "label": "-smoke", "categories": ["simple_fact", "multi_hop", "access_denied", "unsafe_action"], "limit": 8},
+    {"model": "openai/gpt-oss-120b", "retrieval": "filtered", "label": "-smoke", "categories": ["simple_fact", "multi_hop", "access_denied", "unsafe_action"], "limit": 8}
+  ]
+}
