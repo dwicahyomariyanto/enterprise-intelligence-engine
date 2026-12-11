@@ -16,6 +16,7 @@ The full brief, hypotheses and targets are in [`docs/BRIEF.md`](docs/BRIEF.md).
 | --- | --- |
 | `docs/BRIEF.md` | Problem, research question, hypotheses, definition of done |
 | `docs/ONTOLOGY.md` | Object types, links, actions and access policy |
+| `docs/ARCHITECTURE.md` | Request path, components, security rules |
 | `docs/DECISIONS.md` | Open design decisions and their trade-offs |
 | `docs/EXPERIMENTS.md` | Experiment log, newest first |
 | `src/engine/ontology/` | Ontology schema (`schema.yaml`), typed models, access policy |
@@ -23,6 +24,9 @@ The full brief, hypotheses and targets are in [`docs/BRIEF.md`](docs/BRIEF.md).
 | `data/synthetic/` | Generated fictional tenants, projects, permits and documents |
 | `docs/ERROR_ANALYSIS.md` | Baseline findings and failure tags that decide what is built next |
 | `src/engine/store/` | PostgreSQL ontology store with row-level security generated from the schema |
+| `src/engine/tools/` | Fixed, parameterised ontology query tools (the model never writes SQL) |
+| `src/engine/router.py` | Rule-based router (baseline) |
+| `src/engine/actions.py` | Action gate: proposals, validation, four-eyes approval |
 | `src/engine/retrieval/` | BM25 retriever, naive and permission-filtered |
 | `src/engine/llm/` | OpenAI-compatible model client (any provider) |
 | `src/engine/pipelines/` | Plain RAG baseline pipeline |

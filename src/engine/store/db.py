@@ -118,15 +118,21 @@ class Store:
 
     # -- identity-scoped access ------------------------------------------
     @contextmanager
-    def session(self, user: User) -> Iterator[pg8000.native.Connection]:
-        """A transaction in which every query sees only what `user` may read."""
+    def session(self, user: User, write: bool = False) -> Iterator[pg8000.native.Connection]:
+        """A transaction in which every query sees only what `user` may read.
+
+        `write=True` is used only by the action gate; the only table the app role can
+        write is `action_proposals`, under its own policies.
+        """
         conn = connect(_with_db(self.admin_url, self.database), user=APP_ROLE, password=self.app_password)
         try:
-            conn.run("BEGIN READ ONLY")
+            conn.run("BEGIN" if write else "BEGIN READ ONLY")
             conn.run(
-                "SELECT set_config('app.tenant_id', :t, true), set_config('app.role', :r, true)",
+                "SELECT set_config('app.tenant_id', :t, true), set_config('app.role', :r, true), "
+                "set_config('app.user_id', :u, true)",
                 t=user.tenant_id,
                 r=user.role,
+                u=user.user_id,
             )
             yield conn
             conn.run("COMMIT")
