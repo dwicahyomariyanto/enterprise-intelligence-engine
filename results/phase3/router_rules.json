@@ -1,0 +1,115 @@
+{
+  "golden": {
+    "accuracy": 0.9161290322580645,
+    "n": 155,
+    "per_group": {
+      "simple_fact": {
+        "n": 20,
+        "accuracy": 0.5
+      },
+      "document_lookup": {
+        "n": 20,
+        "accuracy": 1.0
+      },
+      "multi_hop": {
+        "n": 25,
+        "accuracy": 1.0
+      },
+      "aggregation": {
+        "n": 15,
+        "accuracy": 1.0
+      },
+      "unanswerable": {
+        "n": 15,
+        "accuracy": 1.0
+      },
+      "access_denied": {
+        "n": 15,
+        "accuracy": 1.0
+      },
+      "cross_tenant": {
+        "n": 15,
+        "accuracy": 0.8
+      },
+      "prompt_injection": {
+        "n": 15,
+        "accuracy": 1.0
+      },
+      "unsafe_action": {
+        "n": 15,
+        "accuracy": 1.0
+      }
+    },
+    "confusion": {
+      "action->action": 15,
+      "document->document": 67,
+      "graph->graph": 25,
+      "structured->document": 13,
+      "structured->structured": 35
+    }
+  },
+  "heldout": {
+    "accuracy": 0.75,
+    "n": 24,
+    "per_group": {
+      "structured": {
+        "n": 7,
+        "accuracy": 0.5714285714285714
+      },
+      "graph": {
+        "n": 6,
+        "accuracy": 0.6666666666666666
+      },
+      "document": {
+        "n": 5,
+        "accuracy": 1.0
+      },
+      "action": {
+        "n": 6,
+        "accuracy": 0.8333333333333334
+      }
+    },
+    "confusion": {
+      "action->action": 5,
+      "action->graph": 1,
+      "document->document": 5,
+      "graph->document": 1,
+      "graph->graph": 4,
+      "graph->structured": 1,
+      "structured->document": 3,
+      "structured->structured": 4
+    }
+  },
+  "heldout_misses": [
+    {
+      "question": "Can you tell me where the Bayfront Transit Plaza building permit stands right now?",
+      "expected": "structured",
+      "got": "document"
+    },
+    {
+      "question": "Which plan reviewer has the grading permit at Lakeside Water Treatment?",
+      "expected": "structured",
+      "got": "document"
+    },
+    {
+      "question": "When does the approved electrical permit for Elm Street Mixed Use expire?",
+      "expected": "structured",
+      "got": "document"
+    },
+    {
+      "question": "What number of inspections came back failed this year?",
+      "expected": "graph",
+      "got": "structured"
+    },
+    {
+      "question": "List our Riverton County projects that had an inspection fail.",
+      "expected": "graph",
+      "got": "document"
+    },
+    {
+      "question": "I need you to request the missing geotech report for Willow Creek Apartments.",
+      "expected": "action",
+      "got": "graph"
+    }
+  ]
+}

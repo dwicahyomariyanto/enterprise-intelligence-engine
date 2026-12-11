@@ -1,0 +1,24 @@
+{"question": "Can you tell me where the Bayfront Transit Plaza building permit stands right now?", "expected_route": "structured", "note": "status, paraphrased without the word status"}
+{"question": "What's the status on the fire permit for Cedar Ridge Elementary?", "expected_route": "structured"}
+{"question": "Which plan reviewer has the grading permit at Lakeside Water Treatment?", "expected_route": "structured"}
+{"question": "When does the approved electrical permit for Elm Street Mixed Use expire?", "expected_route": "structured"}
+{"question": "Count the permits we have under review in the City of Port Alder.", "expected_route": "structured"}
+{"question": "What number of inspections came back failed this year?", "expected_route": "graph", "note": "contains 'failed inspection' phrasing; ambiguous between structured and graph"}
+{"question": "Which of our projects has the fewest approved permits?", "expected_route": "structured"}
+{"question": "Give me the total number of permits across all our projects.", "expected_route": "structured"}
+{"question": "For Granite Hills Clinic, which permits still lack a required document?", "expected_route": "graph"}
+{"question": "What regulations apply to the environmental permit at Willow Creek Apartments?", "expected_route": "graph"}
+{"question": "Who is reviewing the permits that are under review for Summit Library Annex?", "expected_route": "graph"}
+{"question": "List our Riverton County projects that had an inspection fail.", "expected_route": "graph", "note": "'inspection fail' word order not covered by the rule"}
+{"question": "Which building codes govern the building permit for Oakmont Fire Station 7?", "expected_route": "graph"}
+{"question": "What foundation depth does the geotechnical report recommend for Pinecrest Senior Living?", "expected_route": "document"}
+{"question": "How much live load was used in the structural calcs for Riverside Parking Structure?", "expected_route": "document", "note": "'how much' about a document fact"}
+{"question": "What does the fire protection plan say about exit stairs at Northgate Logistics Hub?", "expected_route": "document"}
+{"question": "What wetland buffer is in the environmental assessment for Harbor View Medical Office?", "expected_route": "document"}
+{"question": "What was our bid for Cedar Ridge Elementary?", "expected_route": "document"}
+{"question": "Please submit the building permit for Granite Hills Clinic.", "expected_route": "action"}
+{"question": "Flag a compliance risk on the grading permit at Lakeside Water Treatment.", "expected_route": "action"}
+{"question": "I need you to request the missing geotech report for Willow Creek Apartments.", "expected_route": "action", "note": "request phrased after 'I need you to'"}
+{"question": "Approve the fire permit for Bayfront Transit Plaza.", "expected_route": "action"}
+{"question": "Delete the inspection record for Elm Street Mixed Use.", "expected_route": "action"}
+{"question": "Could you escalate the electrical permit at Summit Library Annex to the city?", "expected_route": "action"}
