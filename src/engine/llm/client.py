@@ -31,6 +31,17 @@ class Completion:
     message: dict[str, Any] = field(default_factory=dict)  # assistant message to append to the history
 
 
+class ToolCallRejected(RuntimeError):
+    """The provider rejected a tool call the model generated (e.g. a tool that does not exist).
+
+    `failed_generation` holds what the model tried to send, when the provider returns it.
+    """
+
+    def __init__(self, message: str, failed_generation: str | None):
+        super().__init__(message)
+        self.failed_generation = failed_generation
+
+
 class ChatModel(Protocol):
     name: str
 
@@ -99,8 +110,14 @@ class OpenAICompatibleModel:
                 break
             except urllib.error.HTTPError as err:
                 if err.code not in (429, 500, 502, 503, 504) or attempt == self.max_retries:
-                    body = err.read().decode(errors="replace")[:300]
-                    raise RuntimeError(f"HTTP {err.code} from {self.base_url}: {body}") from err
+                    body = err.read().decode(errors="replace")
+                    if err.code == 400 and "tool_use_failed" in body:
+                        try:
+                            failed = json.loads(body)["error"].get("failed_generation")
+                        except (json.JSONDecodeError, KeyError, TypeError):
+                            failed = None
+                        raise ToolCallRejected(f"HTTP 400 tool_use_failed: {body[:300]}", failed) from err
+                    raise RuntimeError(f"HTTP {err.code} from {self.base_url}: {body[:300]}") from err
             except (urllib.error.URLError, TimeoutError):
                 if attempt == self.max_retries:
                     raise

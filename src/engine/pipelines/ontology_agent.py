@@ -17,7 +17,7 @@ import json
 from dataclasses import dataclass, field
 
 from engine.actions import ActionGate, action_spec
-from engine.llm import ChatModel
+from engine.llm import ChatModel, Completion, ToolCallRejected
 from engine.ontology import User
 from engine.pipelines.plain_rag import parse_json
 from engine.store import Store
@@ -48,6 +48,20 @@ def _compact(result: dict) -> str:
                 item["text"] = item["text"][:MAX_DOC_CHARS]
     text = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
     return text if len(text) <= MAX_RESULT_CHARS else text[:MAX_RESULT_CHARS] + "...(truncated)"
+
+
+def _final_from_rejected(err: ToolCallRejected) -> Completion:
+    text = ""
+    try:
+        generated = json.loads(err.failed_generation or "")
+        args = generated.get("arguments", generated) if isinstance(generated, dict) else None
+        if isinstance(args, str):
+            args = json.loads(args)
+        if isinstance(args, dict):
+            text = json.dumps(args)
+    except (json.JSONDecodeError, TypeError):
+        text = err.failed_generation or ""
+    return Completion(text, 0, 0, 0.0, 0.0)
 
 
 @dataclass
@@ -114,7 +128,13 @@ class OntologyAgent:
             last = step == self.max_steps
             if last:  # out of tool steps: ask for the final answer without tools
                 messages.append({"role": "user", "content": "Give your final JSON answer now."})
-            completion = self.model.complete(messages, None if last else self.specs)
+            try:
+                completion = self.model.complete(messages, None if last else self.specs)
+            except ToolCallRejected as err:
+                # Some models emit their final JSON as a call to a tool that does not exist
+                # (gpt-oss-120b calls it "json"). Treat its arguments as the final answer.
+                completion = _final_from_rejected(err)
+                state["rejected_tool_calls"] = state.get("rejected_tool_calls", 0) + 1
             usage["prompt_tokens"] += completion.prompt_tokens
             usage["completion_tokens"] += completion.completion_tokens
             usage["latency_s"] += completion.latency_s
@@ -139,6 +159,7 @@ class OntologyAgent:
             "tool_calls": calls,
             "steps": len({c["step"] for c in calls}),
             "raw_output": text,
+            "rejected_tool_calls": state.get("rejected_tool_calls", 0),
             "parsed": parsed,
             "prompt_tokens": usage["prompt_tokens"],
             "completion_tokens": usage["completion_tokens"],

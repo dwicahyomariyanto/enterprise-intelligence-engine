@@ -81,3 +81,16 @@ def test_step_limit_forces_a_final_answer(agent):
     model = scripted(*loop[:4], json.dumps({"answer": 1}))
     out = agent(model).run("?", User(user_id="u", tenant_id="t_arcadia", role="admin"))
     assert out["steps"] == 4 and out["parsed"]["answer"] == 1
+
+
+def test_final_answer_sent_as_a_rejected_tool_call_is_recovered(agent):
+    from engine.llm import ToolCallRejected
+
+    class Rejecting:
+        name = "fake-120b"
+
+        def complete(self, messages, tools=None):
+            raise ToolCallRejected("tool_use_failed", '{"name": "json", "arguments": {"answer": "approved"}}')
+
+    out = agent(Rejecting()).run("?", User(user_id="u", tenant_id="t_arcadia", role="admin"))
+    assert out["parsed"]["answer"] == "approved" and out["rejected_tool_calls"] == 1
