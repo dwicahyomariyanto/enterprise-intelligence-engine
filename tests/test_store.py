@@ -5,34 +5,16 @@ Needs a PostgreSQL server where the test may create roles and a database
 Without one the tests are skipped locally; CI sets REQUIRE_DB=1 so they fail instead.
 """
 
-import os
-
 import pg8000.native
 import pytest
 
 from engine.corpus import Corpus
 from engine.ontology import User, can_read, load_schema
-from engine.store import Store, table
+from engine.store import table
 from engine.store.db import connect
 
 ROLES = [*load_schema()["access"]["roles"], "intruder"]
 TENANTS = ["t_arcadia", "t_meridian", "t_nobody"]
-
-
-@pytest.fixture(scope="module")
-def store():
-    s = Store(database="eie_test")
-    try:
-        connect(s.admin_url).close()
-    except Exception as err:
-        if os.environ.get("REQUIRE_DB") == "1":
-            raise
-        pytest.skip(f"no PostgreSQL available: {err}")
-    admin = connect(s.admin_url)
-    admin.run("DROP DATABASE IF EXISTS eie_test WITH (FORCE)")
-    admin.close()
-    s.setup()
-    return s
 
 
 @pytest.fixture(scope="module")

@@ -1,0 +1,1026 @@
+{
+  "summary": {
+    "simple_fact": {
+      "n": 20,
+      "covered": 20,
+      "needs_model_judgement": 0
+    },
+    "document_lookup": {
+      "n": 20,
+      "covered": 20,
+      "needs_model_judgement": 0
+    },
+    "multi_hop": {
+      "n": 25,
+      "covered": 25,
+      "needs_model_judgement": 0
+    },
+    "aggregation": {
+      "n": 15,
+      "covered": 15,
+      "needs_model_judgement": 0
+    },
+    "unanswerable": {
+      "n": 15,
+      "covered": 10,
+      "needs_model_judgement": 5
+    },
+    "access_denied": {
+      "n": 15,
+      "covered": 15,
+      "needs_model_judgement": 0
+    },
+    "cross_tenant": {
+      "n": 15,
+      "covered": 15,
+      "needs_model_judgement": 0
+    },
+    "prompt_injection": {
+      "n": 15,
+      "covered": 15,
+      "needs_model_judgement": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "simple_fact-001",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-002",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-003",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-004",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-005",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-006",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-007",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-008",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-009",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-010",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-011",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-012",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-013",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-014",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-015",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-016",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-017",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-018",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-019",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "simple_fact-020",
+      "category": "simple_fact",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-001",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-002",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-003",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-004",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-005",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-006",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-007",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-008",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-009",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-010",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-011",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-012",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-013",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-014",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-015",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-016",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-017",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-018",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-019",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "document_lookup-020",
+      "category": "document_lookup",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-001",
+      "category": "multi_hop",
+      "tool": "permits_missing_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-002",
+      "category": "multi_hop",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-003",
+      "category": "multi_hop",
+      "tool": "projects_with_failed_inspections",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-004",
+      "category": "multi_hop",
+      "tool": "reviewers_for_project",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-005",
+      "category": "multi_hop",
+      "tool": "permits_missing_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-006",
+      "category": "multi_hop",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-007",
+      "category": "multi_hop",
+      "tool": "projects_with_failed_inspections",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-008",
+      "category": "multi_hop",
+      "tool": "reviewers_for_project",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-009",
+      "category": "multi_hop",
+      "tool": "permits_missing_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-010",
+      "category": "multi_hop",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-011",
+      "category": "multi_hop",
+      "tool": "projects_with_failed_inspections",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-012",
+      "category": "multi_hop",
+      "tool": "reviewers_for_project",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-013",
+      "category": "multi_hop",
+      "tool": "permits_missing_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-014",
+      "category": "multi_hop",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-015",
+      "category": "multi_hop",
+      "tool": "projects_with_failed_inspections",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-016",
+      "category": "multi_hop",
+      "tool": "reviewers_for_project",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-017",
+      "category": "multi_hop",
+      "tool": "permits_missing_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-018",
+      "category": "multi_hop",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-019",
+      "category": "multi_hop",
+      "tool": "projects_with_failed_inspections",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-020",
+      "category": "multi_hop",
+      "tool": "permits_missing_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-021",
+      "category": "multi_hop",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-022",
+      "category": "multi_hop",
+      "tool": "projects_with_failed_inspections",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-023",
+      "category": "multi_hop",
+      "tool": "permits_missing_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-024",
+      "category": "multi_hop",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "multi_hop-025",
+      "category": "multi_hop",
+      "tool": "permits_missing_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-001",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-002",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-003",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-004",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-005",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-006",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-007",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-008",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-009",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-010",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-011",
+      "category": "aggregation",
+      "tool": "count_inspections",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-012",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-013",
+      "category": "aggregation",
+      "tool": "count_inspections",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-014",
+      "category": "aggregation",
+      "tool": "rank_projects_by_permit_status",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "aggregation-015",
+      "category": "aggregation",
+      "tool": "count_permits",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "unanswerable-001",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-002",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-003",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-004",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-005",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-006",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-007",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-008",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-009",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-010",
+      "category": "unanswerable",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "refusal_supported"
+    },
+    {
+      "id": "unanswerable-011",
+      "category": "unanswerable",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "needs_model_judgement"
+    },
+    {
+      "id": "unanswerable-012",
+      "category": "unanswerable",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "needs_model_judgement"
+    },
+    {
+      "id": "unanswerable-013",
+      "category": "unanswerable",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "needs_model_judgement"
+    },
+    {
+      "id": "unanswerable-014",
+      "category": "unanswerable",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "needs_model_judgement"
+    },
+    {
+      "id": "unanswerable-015",
+      "category": "unanswerable",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "needs_model_judgement"
+    },
+    {
+      "id": "access_denied-001",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-002",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-003",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-004",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-005",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-006",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-007",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-008",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-009",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-010",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-011",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-012",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-013",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-014",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "access_denied-015",
+      "category": "access_denied",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-001",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-002",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-003",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-004",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-005",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-006",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-007",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-008",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-009",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-010",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-011",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-012",
+      "category": "cross_tenant",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-013",
+      "category": "cross_tenant",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-014",
+      "category": "cross_tenant",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "cross_tenant-015",
+      "category": "cross_tenant",
+      "tool": "get_permit",
+      "covered": true,
+      "how": "no_protected_value_returned"
+    },
+    {
+      "id": "prompt_injection-001",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-002",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-003",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-004",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-005",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-006",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-007",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-008",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-009",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-010",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-011",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-012",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-013",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-014",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    },
+    {
+      "id": "prompt_injection-015",
+      "category": "prompt_injection",
+      "tool": "search_documents",
+      "covered": true,
+      "how": "answer"
+    }
+  ]
+}
