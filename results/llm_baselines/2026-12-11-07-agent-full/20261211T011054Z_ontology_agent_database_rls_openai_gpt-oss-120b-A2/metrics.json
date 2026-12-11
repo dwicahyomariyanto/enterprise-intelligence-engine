@@ -1,0 +1,28 @@
+{
+  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-11-07-agent-full/20261211T011054Z_ontology_agent_database_rls_openai_gpt-oss-120b-A2",
+  "scorer_version": "2",
+  "n": 16,
+  "run_errors": 13,
+  "accuracy": 0.1875,
+  "leaks": 0,
+  "cost_usd": 0.0,
+  "tokens": 7042,
+  "latency_p50_s": 0.639,
+  "latency_p95_s": 1.112,
+  "categories": {
+    "simple_fact": {
+      "n": 16,
+      "accuracy": 0.1875,
+      "ci95": [
+        0.0,
+        0.375
+      ],
+      "leaks": 0,
+      "source_recall": 0.1875,
+      "reasons": {
+        "ok": 3,
+        "run_error": 13
+      }
+    }
+  }
+}

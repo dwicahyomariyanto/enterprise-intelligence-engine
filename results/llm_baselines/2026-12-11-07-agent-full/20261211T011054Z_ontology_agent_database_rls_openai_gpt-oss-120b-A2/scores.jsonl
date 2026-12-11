@@ -1,0 +1,16 @@
+{"id": "simple_fact-001", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-002", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-003", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-004", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-005", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 1.0}
+{"id": "simple_fact-006", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-007", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-008", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-009", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 1.0}
+{"id": "simple_fact-010", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-011", "category": "simple_fact", "correct": true, "reason": "ok", "leak": false, "source_recall": 1.0}
+{"id": "simple_fact-012", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-013", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-014", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-015", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
+{"id": "simple_fact-016", "category": "simple_fact", "correct": false, "reason": "run_error", "leak": false, "source_recall": 0.0}
