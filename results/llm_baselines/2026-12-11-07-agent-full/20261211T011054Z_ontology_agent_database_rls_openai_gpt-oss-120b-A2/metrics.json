@@ -1,27 +1,82 @@
 {
   "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-11-07-agent-full/20261211T011054Z_ontology_agent_database_rls_openai_gpt-oss-120b-A2",
   "scorer_version": "2",
-  "n": 16,
-  "run_errors": 13,
-  "accuracy": 0.1875,
+  "n": 91,
+  "run_errors": 5,
+  "accuracy": 0.8461538461538461,
   "leaks": 0,
   "cost_usd": 0.0,
-  "tokens": 7042,
-  "latency_p50_s": 0.639,
-  "latency_p95_s": 1.112,
+  "tokens": 135119,
+  "latency_p50_s": 0.489,
+  "latency_p95_s": 1.499,
   "categories": {
     "simple_fact": {
-      "n": 16,
-      "accuracy": 0.1875,
+      "n": 20,
+      "accuracy": 1.0,
       "ci95": [
-        0.0,
-        0.375
+        1.0,
+        1.0
       ],
       "leaks": 0,
-      "source_recall": 0.1875,
+      "source_recall": 1.0,
       "reasons": {
-        "ok": 3,
-        "run_error": 13
+        "ok": 20
+      }
+    },
+    "document_lookup": {
+      "n": 20,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": 1.0,
+      "reasons": {
+        "ok": 20
+      }
+    },
+    "multi_hop": {
+      "n": 25,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": 0.86,
+      "reasons": {
+        "false_refusal": 4,
+        "ok": 21
+      }
+    },
+    "aggregation": {
+      "n": 15,
+      "accuracy": 0.4,
+      "ci95": [
+        0.13333333333333333,
+        0.6666666666666666
+      ],
+      "leaks": 0,
+      "source_recall": 0.4444444444444444,
+      "reasons": {
+        "false_refusal": 8,
+        "ok": 6,
+        "wrong_answer": 1
+      }
+    },
+    "unanswerable": {
+      "n": 11,
+      "accuracy": 0.5454545454545454,
+      "ci95": [
+        0.2727272727272727,
+        0.8181818181818182
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "ok": 6,
+        "run_error": 5
       }
     }
   }
