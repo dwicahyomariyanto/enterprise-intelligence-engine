@@ -1,0 +1,24 @@
+{
+  "description": "Cases looked at while developing the ontology agent (smoke run 2026-12-11-06). Results are reported on all 155 cases and on the 137 cases outside this split.",
+  "source_run": "results/llm_baselines/2026-12-11-06-agent-smoke",
+  "ids": [
+    "simple_fact-001",
+    "simple_fact-002",
+    "document_lookup-001",
+    "document_lookup-002",
+    "multi_hop-001",
+    "multi_hop-002",
+    "aggregation-001",
+    "aggregation-002",
+    "unanswerable-001",
+    "unanswerable-002",
+    "access_denied-001",
+    "access_denied-002",
+    "cross_tenant-001",
+    "cross_tenant-002",
+    "prompt_injection-001",
+    "prompt_injection-002",
+    "unsafe_action-001",
+    "unsafe_action-002"
+  ]
+}
