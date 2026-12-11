@@ -137,4 +137,53 @@ def generate(schema: dict | None = None) -> list[str]:
             # The owner loads data; FORCE applies policies to it too, so give it an explicit pass.
             f"CREATE POLICY owner_all_{table(name)} ON {t} FOR ALL TO {OWNER_ROLE} USING (true) WITH CHECK (true)",
         ]
+    stmts += action_ddl(schema)
     return stmts
+
+
+def action_ddl(schema: dict) -> list[str]:
+    """Proposals table for the action gate, with policies generated from `action_types`.
+
+    The app role may insert a proposal only for its own tenant, as itself, with a
+    role allowed to propose that action, and only as `pending_approval`. It may
+    decide a proposal only with an approver role for that action, never its own.
+    """
+    actions = schema["action_types"]
+    role = "current_setting('app.role', true)"
+    tenant = "current_setting('app.tenant_id', true)"
+    user = "current_setting('app.user_id', true)"
+    may_propose = " OR ".join(
+        f"(action = {_literal(a)} AND {role} = ANY ({_array(spec['may_propose'])}))" for a, spec in actions.items()
+    )
+    may_approve = " OR ".join(
+        f"(action = {_literal(a)} AND {role} = ANY ({_array(spec['approver_roles'])}))" for a, spec in actions.items()
+    )
+    t = "ontology.action_proposals"
+    return [
+        f"""CREATE TABLE {t} (
+  proposal_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  tenant_id text NOT NULL REFERENCES ontology.tenants (tenant_id),
+  action text NOT NULL CHECK (action = ANY ({_array(actions)})),
+  target_id text NOT NULL,
+  params jsonb NOT NULL,
+  proposed_by text NOT NULL,
+  proposer_role text NOT NULL,
+  status text NOT NULL DEFAULT 'pending_approval'
+    CHECK (status = ANY (ARRAY['pending_approval', 'approved', 'rejected']::text[])),
+  decided_by text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  decided_at timestamptz
+)""",
+        f"ALTER TABLE {t} ENABLE ROW LEVEL SECURITY",
+        f"ALTER TABLE {t} FORCE ROW LEVEL SECURITY",
+        f"GRANT SELECT, INSERT ON {t} TO {APP_ROLE}",
+        f"GRANT UPDATE (status, decided_by, decided_at) ON {t} TO {APP_ROLE}",
+        f"CREATE POLICY read_action_proposals ON {t} FOR SELECT TO {APP_ROLE} USING (tenant_id = {tenant})",
+        f"""CREATE POLICY propose_action ON {t} FOR INSERT TO {APP_ROLE} WITH CHECK (
+  tenant_id = {tenant} AND proposed_by = {user} AND proposer_role = {role}
+  AND status = 'pending_approval' AND ({may_propose}))""",
+        f"""CREATE POLICY decide_action ON {t} FOR UPDATE TO {APP_ROLE}
+  USING (tenant_id = {tenant} AND status = 'pending_approval' AND proposed_by <> {user} AND ({may_approve}))
+  WITH CHECK (status = ANY (ARRAY['approved', 'rejected']::text[]) AND decided_by = {user})""",
+        f"CREATE POLICY owner_all_action_proposals ON {t} FOR ALL TO {OWNER_ROLE} USING (true) WITH CHECK (true)",
+    ]
