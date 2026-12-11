@@ -10,7 +10,9 @@ Request format:
   "list_models": true,
   "sleep_s": 9,
   "json_mode": true,
-  "runs": [{"model": "<id>", "retrieval": "filtered", "label": "-B2", "limit": null}]
+  "runs": [{"model": "<id>", "retrieval": "filtered", "label": "-B2", "limit": null,
+            "pipeline": "plain_rag" | "ontology_agent",
+            "resume": "results/llm_baselines/<request>/<run dir>"   (optional)}]
 }
 
 The API key comes only from the LLM_API_KEY environment variable (a repository
@@ -80,6 +82,9 @@ def main(path: Path) -> int:
             limit=spec.get("limit"),
             categories=spec.get("categories"),
             label=spec.get("label", ""),
+            pipeline=spec.get("pipeline", "plain_rag"),
+            resume=ROOT / spec["resume"] if spec.get("resume") else None,
+            per_category=spec.get("per_category"),
         )
         summary = score_run(run_dir)
         report.append(f"## {run_dir.name}\n\n{to_markdown(summary)}\n")

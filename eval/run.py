@@ -45,32 +45,67 @@ def run(
     limit: int | None = None,
     categories: list[str] | None = None,
     label: str = "",
+    pipeline: str = "plain_rag",
+    resume: Path | None = None,
+    per_category: int | None = None,
 ) -> Path:
+    """Run `pipeline` over the golden set. With `resume`, re-use that run directory and
+    only run the cases that are missing or ended in an error (e.g. a quota interruption)."""
     cases = [json.loads(x) for x in GOLDEN.read_text().splitlines()]
     if categories:
         cases = [c for c in cases if c["category"] in categories]
+    if per_category:  # the first n cases of each category, for small smoke tests across the whole set
+        taken: dict[str, int] = {}
+        picked = []
+        for c in cases:
+            if taken.get(c["category"], 0) < per_category:
+                taken[c["category"]] = taken.get(c["category"], 0) + 1
+                picked.append(c)
+        cases = picked
     cases = cases[:limit] if limit else cases
-    pipeline = PlainRAG(Retriever(mode=retrieval), model, k=k)
+    if pipeline == "ontology_agent":
+        from engine.pipelines.ontology_agent import OntologyAgent
+        from engine.store import Store
+
+        runner = OntologyAgent(Store(), model)
+    else:
+        runner = PlainRAG(Retriever(mode=retrieval), model, k=k)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    safe_model = model.name.replace("/", "_").replace(":", "_")
-    run_dir = out_root / f"{stamp}_{pipeline.config['pipeline']}_{retrieval}_{safe_model}{label}"
-    run_dir.mkdir(parents=True, exist_ok=True)
-    meta = {
-        **pipeline.config,
-        "started_at": stamp,
-        "git_commit": git_commit(),
-        "golden_sha256": hashlib.sha256(GOLDEN.read_bytes()).hexdigest(),
-        "n_cases": len(cases),
-        "python": platform.python_version(),
-    }
+    kept: list[str] = []
+    if resume:
+        run_dir = resume
+        meta = json.loads((run_dir / "run.json").read_text())
+        if meta.get("pipeline") != runner.config["pipeline"] or meta.get("model") != model.name:
+            raise ValueError(f"cannot resume {run_dir}: different pipeline or model")
+        lines = (run_dir / "predictions.jsonl").read_text().splitlines()
+        kept = [x for x in lines if "error" not in json.loads(x)]
+        done = {json.loads(x)["id"] for x in kept}
+        cases = [c for c in cases if c["id"] not in done]
+        meta.pop("aborted", None)
+        meta.setdefault("resumed_at", []).append(stamp)
+    else:
+        safe_model = model.name.replace("/", "_").replace(":", "_")
+        mode = runner.config["retrieval_mode"]
+        run_dir = out_root / f"{stamp}_{runner.config['pipeline']}_{mode}_{safe_model}{label}"
+        run_dir.mkdir(parents=True, exist_ok=True)
+        meta = {
+            **runner.config,
+            "started_at": stamp,
+            "git_commit": git_commit(),
+            "golden_sha256": hashlib.sha256(GOLDEN.read_bytes()).hexdigest(),
+            "n_cases": len(cases),
+            "python": platform.python_version(),
+        }
     (run_dir / "run.json").write_text(json.dumps(meta, indent=2) + "\n")
     consecutive_errors, max_consecutive = 0, int(os.environ.get("LLM_MAX_CONSECUTIVE_ERRORS", "5"))
     with (run_dir / "predictions.jsonl").open("w") as f:
+        for line in kept:
+            f.write(line + "\n")
         for i, case in enumerate(cases, start=1):
             user = User(user_id=case["user_id"], tenant_id=case["tenant_id"], role=case["user_role"])
             record = {"id": case["id"], "category": case["category"]}
             try:
-                record |= pipeline.run(case["question"], user)
+                record |= runner.run(case["question"], user)
             except Exception as err:  # logged, scored as run_error, never silently dropped
                 record |= {"error": f"{type(err).__name__}: {err}", "retrieved": []}
             f.write(json.dumps(record, ensure_ascii=False) + "\n")

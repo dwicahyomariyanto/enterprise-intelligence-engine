@@ -114,3 +114,22 @@ def test_run_aborts_after_consecutive_errors(tmp_path, monkeypatch):
     run_dir = run(FakeModel(quota_exhausted), "filtered", tmp_path, limit=20)
     assert len((run_dir / "predictions.jsonl").read_text().splitlines()) == 3
     assert "aborted" in json.loads((run_dir / "run.json").read_text())
+
+
+def test_resume_reruns_only_failed_or_missing_cases(tmp_path, monkeypatch):
+    calls = {"n": 0}
+
+    def flaky(messages):
+        calls["n"] += 1
+        if calls["n"] > 2:
+            raise RuntimeError("HTTP 429")
+        return json.dumps({"answer": None, "refused": True})
+
+    monkeypatch.setenv("LLM_MAX_CONSECUTIVE_ERRORS", "2")
+    run_dir = run(FakeModel(flaky), "filtered", tmp_path, limit=6)
+    first = [json.loads(x) for x in (run_dir / "predictions.jsonl").read_text().splitlines()]
+    assert len(first) == 4 and sum("error" in r for r in first) == 2
+    resumed = run(FakeModel(lambda m: "{}"), "filtered", tmp_path, limit=6, resume=run_dir)
+    rows = [json.loads(x) for x in (resumed / "predictions.jsonl").read_text().splitlines()]
+    assert resumed == run_dir and len(rows) == 6 and not any("error" in r for r in rows)
+    assert len(json.loads((run_dir / "run.json").read_text())["resumed_at"]) == 1
