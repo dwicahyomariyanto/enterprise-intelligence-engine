@@ -14,6 +14,18 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ADMIN_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      REQUIRE_DB: "1"
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -27,7 +39,7 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
-      - name: Tests (schema, corpus, golden set)
+      - name: Tests (schema, corpus, golden set, database access rules)
         run: pytest -q
       - name: Dependency vulnerability audit
         run: pip-audit --skip-editable

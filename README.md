@@ -22,6 +22,7 @@ The full brief, hypotheses and targets are in [`docs/BRIEF.md`](docs/BRIEF.md).
 | `scripts/generate_corpus.py` | Deterministic synthetic corpus generator |
 | `data/synthetic/` | Generated fictional tenants, projects, permits and documents |
 | `docs/ERROR_ANALYSIS.md` | Baseline findings and failure tags that decide what is built next |
+| `src/engine/store/` | PostgreSQL ontology store with row-level security generated from the schema |
 | `src/engine/retrieval/` | BM25 retriever, naive and permission-filtered |
 | `src/engine/llm/` | OpenAI-compatible model client (any provider) |
 | `src/engine/pipelines/` | Plain RAG baseline pipeline |
@@ -38,6 +39,8 @@ pip install -e ".[dev]"
 python scripts/generate_corpus.py      # rebuilds data/synthetic/ (deterministic)
 python eval/build_golden.py            # rebuilds eval/golden_v1.jsonl
 python eval/retrieval_eval.py --k 5    # model-free retrieval baseline
+docker compose up -d                   # local PostgreSQL 16
+ADMIN_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres python scripts/setup_db.py
 pytest
 
 # LLM baseline through any OpenAI-compatible endpoint
