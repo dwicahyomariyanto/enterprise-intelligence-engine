@@ -10,5 +10,7 @@
   "golden_sha256": "d3005206ca06130e89074a9fa7f34c21c915437deedfc0ecdbf387e82fc35e2b",
   "n_cases": 155,
   "python": "3.12.16",
-  "aborted": "5 consecutive errors at case 48/155"
+  "resumed_at": [
+    "20261212T020624Z"
+  ]
 }

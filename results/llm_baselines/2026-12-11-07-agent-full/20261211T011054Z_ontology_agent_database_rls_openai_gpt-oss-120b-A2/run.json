@@ -11,7 +11,7 @@
   "n_cases": 155,
   "python": "3.12.16",
   "resumed_at": [
-    "20261211T011611Z"
-  ],
-  "aborted": "5 consecutive errors at case 88/152"
+    "20261211T011611Z",
+    "20261212T022318Z"
+  ]
 }
