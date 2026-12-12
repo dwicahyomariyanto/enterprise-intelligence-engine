@@ -2,7 +2,7 @@
 
 A model-agnostic, ontology-grounded AI intelligence engine for architecture, engineering, construction (AEC) and permitting workflows. One versioned API serves an internal chat UI, a multi-tenant SaaS product and scheduled automations.
 
-> **Status: Phase 2 (baselines) measured.** Plain RAG without a permission filter leaked protected data in **28 of 30** attack cases; filtering retrieval by the ontology policy brought this to **0**. A 120B model scored the same as a 20B model (74% vs 73%) because retrieval, not the model, is the bottleneck: both answer **0%** of aggregation and **48%** of multi-hop questions. Phase 3 targets these gaps with the ontology layer. Details: `docs/ERROR_ANALYSIS.md`.
+> **Status: Phase 3 measured.** With the same 20B model, the ontology agent answers **97%** of 155 evaluation cases against **73%** for plain RAG (+25 points, 95% CI +17 to +32): multi-hop questions **48% → 96%**, counting questions **0% → 87%**, action requests **20% → 93%**, with **0** data leaks in 30 attack cases. It costs about 3.6× the tokens. Hypotheses H1 and H2 hold, also on the 137 cases not used during development. Details: `docs/ERROR_ANALYSIS.md`.
 
 ## What this project must prove
 

@@ -1,5 +1,5 @@
 {
-  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-11-07-agent-full/20261211T010126Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1",
+  "run_dir": "results/llm_baselines/2026-12-11-07-agent-full/20261211T010126Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1",
   "scorer_version": "2",
   "n": 155,
   "run_errors": 0,

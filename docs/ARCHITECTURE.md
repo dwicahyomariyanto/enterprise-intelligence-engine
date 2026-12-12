@@ -1,8 +1,8 @@
 # Architecture
 
-Status: Phase 3b. The ontology store, query tools, router and action gate are built and tested; the agent that ties them together and its evaluation against the baselines come in Phase 3c.
+Status: Phase 3c. The ontology agent (`engine.pipelines.ontology_agent`) ties the store, tools and action gate together; results are in `docs/ERROR_ANALYSIS.md`.
 
-## Request path (target for Phase 3c)
+## Request path
 
 ```text
 question + identity (tenant, role, user)
