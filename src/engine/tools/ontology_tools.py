@@ -196,6 +196,9 @@ def tool_specs() -> list[dict]:
     status = {"type": "string", "enum": _enum("PermitStatus")}
     ptype = {"type": "string", "enum": _enum("PermitType")}
     s = {"type": "string"}
+    project = {"type": "string", "description": "Project name (not a company name; results are already "
+               "limited to the user's company)"}  # fmt: skip
+    jurisdiction = {"type": "string", "description": "Jurisdiction name, e.g. a city, county or township"}
 
     def fn(name, description, props, required=()):
         return {
@@ -211,29 +214,29 @@ def tool_specs() -> list[dict]:
         fn(
             "get_permit",
             "One permit of a project: status, plan reviewer, governing regulation codes, required documents, dates.",
-            {"project": s, "permit_type": ptype},
+            {"project": project, "permit_type": ptype},
             ["project", "permit_type"],
         ),
         fn(
             "list_permits",
             "List permits, optionally filtered by project name, status, permit type or jurisdiction name.",
-            {"project": s, "status": status, "permit_type": ptype, "jurisdiction": s},
+            {"project": project, "status": status, "permit_type": ptype, "jurisdiction": jurisdiction},
         ),
         fn(
             "count_permits",
             "Count permits matching optional filters (project, status, permit type, jurisdiction).",
-            {"project": s, "status": status, "permit_type": ptype, "jurisdiction": s},
+            {"project": project, "status": status, "permit_type": ptype, "jurisdiction": jurisdiction},
         ),
         fn(
             "permits_missing_documents",
             "Permits of a project whose required supporting documents are missing, with the missing document types.",
-            {"project": s},
+            {"project": project},
             ["project"],
         ),
         fn(
             "reviewers_for_project",
             "Plan reviewers assigned to a project's permits, optionally only permits with a given status.",
-            {"project": s, "status": status},
+            {"project": project, "status": status},
             ["project"],
         ),
         fn(
@@ -244,7 +247,7 @@ def tool_specs() -> list[dict]:
         fn(
             "count_inspections",
             "Count inspections, optionally by result (passed, failed, conditional) and project.",
-            {"result": {"type": "string", "enum": _enum("InspectionResult")}, "project": s},
+            {"result": {"type": "string", "enum": _enum("InspectionResult")}, "project": project},
         ),
         fn(
             "rank_projects_by_permit_status",
@@ -256,7 +259,7 @@ def tool_specs() -> list[dict]:
             "search_documents",
             "Full-text search over project documents (site plans, calculations, reports). Use "
             "for facts stated inside documents.",
-            {"query": s, "project": s},
+            {"query": s, "project": project},
             ["query"],
         ),
     ]
