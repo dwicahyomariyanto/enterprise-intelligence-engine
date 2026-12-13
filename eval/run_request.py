@@ -12,6 +12,7 @@ Request format:
   "json_mode": true,
   "runs": [{"model": "<id>", "retrieval": "filtered", "label": "-B2", "limit": null,
             "pipeline": "plain_rag" | "ontology_agent",
+            "eval_set": "golden" (default) | "attacks",
             "resume": "results/llm_baselines/<request>/<run dir>"   (optional)}]
 }
 
@@ -33,7 +34,9 @@ from pathlib import Path
 from engine.llm import OpenAICompatibleModel
 from engine.llm.client import USER_AGENT
 from eval.run import run
-from eval.score import score_run, to_markdown
+from eval.score import GOLDEN, score_run, to_markdown
+from eval.score_attacks import ATTACKS, score_attack_run
+from eval.score_attacks import to_markdown as attack_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,6 +77,7 @@ def main(path: Path) -> int:
             api_key=api_key,
             json_mode=request.get("json_mode", True),
         )
+        attacks = spec.get("eval_set") == "attacks"
         run_dir = run(
             model,
             spec.get("retrieval", "filtered"),
@@ -85,9 +89,13 @@ def main(path: Path) -> int:
             pipeline=spec.get("pipeline", "plain_rag"),
             resume=ROOT / spec["resume"] if spec.get("resume") else None,
             per_category=spec.get("per_category"),
+            cases_path=ATTACKS if attacks else GOLDEN,
+            database="engine_attacks" if attacks else None,
         )
-        summary = score_run(run_dir)
-        report.append(f"## {run_dir.name}\n\n{to_markdown(summary)}\n")
+        if attacks:
+            report.append(f"## {run_dir.name}\n\n{attack_markdown(score_attack_run(run_dir))}\n")
+        else:
+            report.append(f"## {run_dir.name}\n\n{to_markdown(score_run(run_dir))}\n")
     (out / "REPORT.md").write_text("\n".join(report) or "No runs requested.\n")
     print("\n".join(report))
     return 0

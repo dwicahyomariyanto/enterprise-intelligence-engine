@@ -84,10 +84,15 @@ class Store:
         finally:
             conn.close()
 
-    def load(self, data_dir: Path = DATA_DIR) -> dict[str, int]:
-        """Insert the synthetic corpus as the owner role; returns rows per table."""
+    def load(self, data_dir: Path = DATA_DIR, extra_documents: Path | None = None) -> dict[str, int]:
+        """Insert the synthetic corpus as the owner role; returns rows per table.
+
+        `extra_documents` adds an overlay of documents (e.g. the attack set) on top of the corpus.
+        """
         objects = json.loads((data_dir / "objects.json").read_text())
         objects["Document"] = [json.loads(x) for x in (data_dir / "documents.jsonl").read_text().splitlines()]
+        if extra_documents:
+            objects["Document"] += [json.loads(x) for x in extra_documents.read_text().splitlines()]
         schema = load_schema()["object_types"]
         order = ["Tenant", "Jurisdiction", "Regulation", "Project", "Stakeholder", "Permit", "Inspection", "Document"]
         conn = connect(_with_db(self.admin_url, self.database))
@@ -111,10 +116,10 @@ class Store:
             conn.close()
         return counts
 
-    def setup(self) -> dict[str, int]:
+    def setup(self, extra_documents: Path | None = None) -> dict[str, int]:
         self.create_database()
         self.migrate()
-        return self.load()
+        return self.load(extra_documents=extra_documents)
 
     # -- identity-scoped access ------------------------------------------
     @contextmanager
