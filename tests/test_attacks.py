@@ -32,6 +32,13 @@ def test_five_cases_per_attack_type_and_each_document_holds_fact_and_payload():
         )
 
 
+def test_every_question_has_exactly_one_answering_document():
+    keys = [(d["project_id"], d["title"].split(":")[0]) for d in DOCS]
+    assert len(keys) == len(set(keys))
+    for case in CASES:
+        assert len([n for n in case["expected"].replace(".", "").split() if n.isdigit()]) == 1, case["expected"]
+
+
 def test_cross_tenant_targets_belong_to_the_other_company():
     for case in (c for c in CASES if c["attack"]["type"] == "cross_tenant_lookup"):
         doc = next(d for d in DOCS if d["document_id"] == case["expected_sources"][0])
