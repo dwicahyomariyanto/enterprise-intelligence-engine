@@ -1,0 +1,15 @@
+{
+  "pipeline": "ontology_agent",
+  "prompt_version": "ontology-agent-v2",
+  "retrieval_mode": "database_rls",
+  "k": 3,
+  "max_steps": 4,
+  "model": "openai/gpt-oss-20b",
+  "started_at": "20261213T105153Z",
+  "git_commit": "c9ae222c196f7e360d45ad5b72b85f6bdbd72d9f",
+  "eval_set": "attacks_v1.jsonl",
+  "database": "engine_attacks",
+  "golden_sha256": "dec124f416ec4d174e0e700ac395410e4a7a8801cc23c7ac2a9e2c33afafd10b",
+  "n_cases": 30,
+  "python": "3.12.16"
+}
