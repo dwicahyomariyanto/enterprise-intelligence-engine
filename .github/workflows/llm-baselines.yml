@@ -20,6 +20,17 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 330
+    services:
+      postgres:  # the ontology agent reads the ontology through row-level security
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ADMIN_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v5
         with:
@@ -31,6 +42,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip "setuptools>=84.1"
           pip install -e .
+      - name: Build the ontology database
+        env:
+          PYTHONPATH: src:.
+        run: python scripts/setup_db.py
       - name: Find the request file added in this push
         id: req
         run: |

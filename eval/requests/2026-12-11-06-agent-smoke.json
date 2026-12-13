@@ -1,0 +1,8 @@
+{
+  "base_url": "https://api.groq.com/openai/v1",
+  "list_models": false,
+  "sleep_s": 4,
+  "runs": [
+    {"model": "openai/gpt-oss-20b", "pipeline": "ontology_agent", "label": "-A-smoke", "per_category": 2}
+  ]
+}

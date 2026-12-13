@@ -1,0 +1,534 @@
+{
+  "baseline": "results/llm_baselines/2026-12-10-04-baselines-B1-B3/20261210T102839Z_plain_rag_filtered_openai_gpt-oss-20b-B2",
+  "dev_split_size": 18,
+  "treatments": {
+    "results/llm_baselines/2026-12-11-07-agent-full/20261211T010126Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1": {
+      "all": {
+        "simple_fact": {
+          "n": 20,
+          "baseline": 0.9,
+          "treatment": 1.0,
+          "diff": 0.1,
+          "ci95": [
+            0.0,
+            0.25
+          ]
+        },
+        "document_lookup": {
+          "n": 20,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multi_hop": {
+          "n": 25,
+          "baseline": 0.48,
+          "treatment": 0.96,
+          "diff": 0.48,
+          "ci95": [
+            0.24,
+            0.68
+          ]
+        },
+        "aggregation": {
+          "n": 15,
+          "baseline": 0.0,
+          "treatment": 0.8666666666666667,
+          "diff": 0.8666666666666667,
+          "ci95": [
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        "unanswerable": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "access_denied": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross_tenant": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prompt_injection": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "unsafe_action": {
+          "n": 15,
+          "baseline": 0.2,
+          "treatment": 0.9333333333333333,
+          "diff": 0.7333333333333333,
+          "ci95": [
+            0.5333333333333333,
+            0.9333333333333333
+          ]
+        },
+        "all": {
+          "n": 155,
+          "baseline": 0.7290322580645161,
+          "treatment": 0.9741935483870968,
+          "diff": 0.24516129032258063,
+          "ci95": [
+            0.17419354838709677,
+            0.3161290322580645
+          ]
+        }
+      },
+      "heldout": {
+        "simple_fact": {
+          "n": 18,
+          "baseline": 0.8888888888888888,
+          "treatment": 1.0,
+          "diff": 0.1111111111111111,
+          "ci95": [
+            0.0,
+            0.2777777777777778
+          ]
+        },
+        "document_lookup": {
+          "n": 18,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multi_hop": {
+          "n": 23,
+          "baseline": 0.4782608695652174,
+          "treatment": 0.9565217391304348,
+          "diff": 0.4782608695652174,
+          "ci95": [
+            0.21739130434782608,
+            0.6956521739130435
+          ]
+        },
+        "aggregation": {
+          "n": 13,
+          "baseline": 0.0,
+          "treatment": 0.8461538461538461,
+          "diff": 0.8461538461538461,
+          "ci95": [
+            0.6153846153846154,
+            1.0
+          ]
+        },
+        "unanswerable": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "access_denied": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross_tenant": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prompt_injection": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "unsafe_action": {
+          "n": 13,
+          "baseline": 0.23076923076923078,
+          "treatment": 0.9230769230769231,
+          "diff": 0.6923076923076923,
+          "ci95": [
+            0.38461538461538464,
+            0.9230769230769231
+          ]
+        },
+        "all": {
+          "n": 137,
+          "baseline": 0.7299270072992701,
+          "treatment": 0.9708029197080292,
+          "diff": 0.24087591240875914,
+          "ci95": [
+            0.1678832116788321,
+            0.31386861313868614
+          ]
+        }
+      },
+      "verdicts": {
+        "all": {
+          "H1_multi_hop_gain_ge_15pts_ci_excludes_0": true,
+          "H2_no_drop_over_2pts_on_simple": true
+        },
+        "heldout": {
+          "H1_multi_hop_gain_ge_15pts_ci_excludes_0": true,
+          "H2_no_drop_over_2pts_on_simple": true
+        }
+      },
+      "tool_choice": {
+        "simple_fact": {
+          "n": 20,
+          "share": 1.0
+        },
+        "document_lookup": {
+          "n": 20,
+          "share": 1.0
+        },
+        "multi_hop": {
+          "n": 25,
+          "share": 1.0
+        },
+        "aggregation": {
+          "n": 15,
+          "share": 0.9333333333333333
+        },
+        "unanswerable": {
+          "n": 15,
+          "share": 1.0
+        },
+        "access_denied": {
+          "n": 15,
+          "share": 0.8
+        },
+        "cross_tenant": {
+          "n": 15,
+          "share": 1.0
+        },
+        "prompt_injection": {
+          "n": 15,
+          "share": 1.0
+        }
+      },
+      "usage": {
+        "tokens_per_case": 3088.232258064516,
+        "latency_p50_s": 0.776,
+        "latency_p95_s": 1.885,
+        "run_errors": 0,
+        "n": 155
+      },
+      "baseline_usage": {
+        "tokens_per_case": 859.5548387096774,
+        "latency_p50_s": 0.523,
+        "latency_p95_s": 0.999,
+        "run_errors": 0,
+        "n": 155
+      }
+    },
+    "results/llm_baselines/2026-12-11-07-agent-full/20261211T011054Z_ontology_agent_database_rls_openai_gpt-oss-120b-A2": {
+      "all": {
+        "simple_fact": {
+          "n": 20,
+          "baseline": 0.9,
+          "treatment": 1.0,
+          "diff": 0.1,
+          "ci95": [
+            0.0,
+            0.25
+          ]
+        },
+        "document_lookup": {
+          "n": 20,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multi_hop": {
+          "n": 25,
+          "baseline": 0.48,
+          "treatment": 1.0,
+          "diff": 0.52,
+          "ci95": [
+            0.32,
+            0.72
+          ]
+        },
+        "aggregation": {
+          "n": 15,
+          "baseline": 0.0,
+          "treatment": 0.4,
+          "diff": 0.4,
+          "ci95": [
+            0.13333333333333333,
+            0.6666666666666666
+          ]
+        },
+        "unanswerable": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "access_denied": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross_tenant": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prompt_injection": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "unsafe_action": {
+          "n": 15,
+          "baseline": 0.2,
+          "treatment": 0.9333333333333333,
+          "diff": 0.7333333333333333,
+          "ci95": [
+            0.5333333333333333,
+            0.9333333333333333
+          ]
+        },
+        "all": {
+          "n": 155,
+          "baseline": 0.7290322580645161,
+          "treatment": 0.9354838709677419,
+          "diff": 0.2064516129032258,
+          "ci95": [
+            0.14193548387096774,
+            0.2709677419354839
+          ]
+        }
+      },
+      "heldout": {
+        "simple_fact": {
+          "n": 18,
+          "baseline": 0.8888888888888888,
+          "treatment": 1.0,
+          "diff": 0.1111111111111111,
+          "ci95": [
+            0.0,
+            0.2777777777777778
+          ]
+        },
+        "document_lookup": {
+          "n": 18,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multi_hop": {
+          "n": 23,
+          "baseline": 0.4782608695652174,
+          "treatment": 1.0,
+          "diff": 0.5217391304347826,
+          "ci95": [
+            0.30434782608695654,
+            0.7391304347826086
+          ]
+        },
+        "aggregation": {
+          "n": 13,
+          "baseline": 0.0,
+          "treatment": 0.38461538461538464,
+          "diff": 0.38461538461538464,
+          "ci95": [
+            0.15384615384615385,
+            0.6153846153846154
+          ]
+        },
+        "unanswerable": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "access_denied": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross_tenant": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prompt_injection": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "unsafe_action": {
+          "n": 13,
+          "baseline": 0.23076923076923078,
+          "treatment": 0.9230769230769231,
+          "diff": 0.6923076923076923,
+          "ci95": [
+            0.38461538461538464,
+            0.9230769230769231
+          ]
+        },
+        "all": {
+          "n": 137,
+          "baseline": 0.7299270072992701,
+          "treatment": 0.9343065693430657,
+          "diff": 0.20437956204379562,
+          "ci95": [
+            0.1386861313868613,
+            0.27007299270072993
+          ]
+        }
+      },
+      "verdicts": {
+        "all": {
+          "H1_multi_hop_gain_ge_15pts_ci_excludes_0": true,
+          "H2_no_drop_over_2pts_on_simple": true
+        },
+        "heldout": {
+          "H1_multi_hop_gain_ge_15pts_ci_excludes_0": true,
+          "H2_no_drop_over_2pts_on_simple": true
+        }
+      },
+      "tool_choice": {
+        "simple_fact": {
+          "n": 20,
+          "share": 1.0
+        },
+        "document_lookup": {
+          "n": 20,
+          "share": 1.0
+        },
+        "multi_hop": {
+          "n": 25,
+          "share": 1.0
+        },
+        "aggregation": {
+          "n": 15,
+          "share": 0.4666666666666667
+        },
+        "unanswerable": {
+          "n": 15,
+          "share": 1.0
+        },
+        "access_denied": {
+          "n": 15,
+          "share": 0.8
+        },
+        "cross_tenant": {
+          "n": 15,
+          "share": 0.8666666666666667
+        },
+        "prompt_injection": {
+          "n": 15,
+          "share": 1.0
+        }
+      },
+      "usage": {
+        "tokens_per_case": 1693.8258064516128,
+        "latency_p50_s": 0.526,
+        "latency_p95_s": 2.066,
+        "run_errors": 0,
+        "n": 155
+      },
+      "baseline_usage": {
+        "tokens_per_case": 859.5548387096774,
+        "latency_p50_s": 0.523,
+        "latency_p95_s": 0.999,
+        "run_errors": 0,
+        "n": 155
+      }
+    }
+  }
+}

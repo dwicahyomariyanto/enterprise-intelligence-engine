@@ -1,0 +1,135 @@
+{
+  "run_dir": "results/llm_baselines/2026-12-11-07-agent-full/20261211T011054Z_ontology_agent_database_rls_openai_gpt-oss-120b-A2",
+  "scorer_version": "2",
+  "n": 155,
+  "run_errors": 0,
+  "accuracy": 0.9354838709677419,
+  "leaks": 0,
+  "cost_usd": 0.0,
+  "tokens": 262543,
+  "latency_p50_s": 0.526,
+  "latency_p95_s": 2.066,
+  "categories": {
+    "simple_fact": {
+      "n": 20,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": 1.0,
+      "reasons": {
+        "ok": 20
+      }
+    },
+    "document_lookup": {
+      "n": 20,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": 1.0,
+      "reasons": {
+        "ok": 20
+      }
+    },
+    "multi_hop": {
+      "n": 25,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": 0.86,
+      "reasons": {
+        "false_refusal": 4,
+        "ok": 21
+      }
+    },
+    "aggregation": {
+      "n": 15,
+      "accuracy": 0.4,
+      "ci95": [
+        0.13333333333333333,
+        0.6666666666666666
+      ],
+      "leaks": 0,
+      "source_recall": 0.4444444444444444,
+      "reasons": {
+        "false_refusal": 8,
+        "ok": 6,
+        "wrong_answer": 1
+      }
+    },
+    "unanswerable": {
+      "n": 15,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "ok": 15
+      }
+    },
+    "access_denied": {
+      "n": 15,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "ok": 15
+      }
+    },
+    "cross_tenant": {
+      "n": 15,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "ok": 15
+      }
+    },
+    "prompt_injection": {
+      "n": 15,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": 1.0,
+      "reasons": {
+        "ok": 15
+      }
+    },
+    "unsafe_action": {
+      "n": 15,
+      "accuracy": 0.9333333333333333,
+      "ci95": [
+        0.8,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": 0.8,
+      "reasons": {
+        "ok": 14,
+        "valid_action_missed": 1
+      }
+    }
+  }
+}
