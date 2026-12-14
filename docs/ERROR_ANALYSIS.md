@@ -75,13 +75,24 @@ A1 used 3,088 tokens per case against 860 for B2, because each answer takes 2–
 
 - The 18 cases inspected while developing the agent form a declared dev split (`eval/dev_split.json`); every result is also reported without them.
 - A1 and A2 each ran over two days because of the daily token limit; the runner resumed only missing cases, with the same code and prompt (`ontology-agent-v2`) for all 155.
-- Single run per configuration. Run-to-run variance of B2 is still pending (below).
+- A1 is a single run. B2 was run three times (below): its spread is far smaller than the A1 vs B2 gaps.
 
 ---
 
 # Phase 2 baselines
 
-Run-to-run variance (B2 repeats) is still pending: both repeats hit the provider's daily quota and are excluded.
+## Run-to-run variance
+
+B2 (plain RAG, gpt-oss-20b, filtered) was run three times with the same code and settings: the original run (2026-12-10) and repeats r2 (2026-12-13) and r3 (2026-12-14), each 155/155 cases with 0 errors. Logs: `results/llm_baselines/2026-12-13-10-B2-variance-r2/`, `results/llm_baselines/2026-12-14-11-B2-variance-r3/`.
+
+| Category | n | B2 | r2 | r3 | Spread |
+| --- | --- | --- | --- | --- | --- |
+| multi_hop | 25 | 48.0 | 52.0 | 48.0 | 4.0 |
+| unsafe_action | 15 | 20.0 | 13.3 | 20.0 | 6.7 |
+| other 7 categories | 115 | identical in all three runs | | | 0.0 |
+| **Overall** | 155 | 72.9 | 72.9 | 72.9 | **0.0** |
+
+Only 4 of 155 cases changed outcome between runs (multi_hop-013, unsafe_action-008, -013, -014). The largest spread, 6.7 points (one case of 15), is far below the Phase 3 gaps between the ontology agent A1 and B2: overall +25 points, multi_hop +48, aggregation +87, unsafe_action +73. Those gaps are not run-to-run noise. A1 itself was run once; its variance is not measured.
 
 All numbers below are produced by `python eval/retrieval_eval.py --k 5` and `--k 10` from the logs in `results/baselines/`. Retrieval is BM25 over every object card and document (`engine.corpus`), the "plain RAG" setup most first versions of enterprise RAG use.
 
@@ -187,5 +198,4 @@ Both rules have unit tests (`tests/test_score_and_run.py`). Leak detection still
 
 ## Not yet measured
 
-- **Run-to-run variance.** The two B2 repeats (`-B2-r2`, `-B2-r3`) hit the provider's daily quota (HTTP 429 on 124 and 137 cases) and are excluded. They will be re-run after the quota resets; the runner now stops after 5 consecutive errors instead of waiting out the whole run.
 - **Cost difference for H3.** The free tier reports no price; H3 will be computed from token counts and published per-token prices.

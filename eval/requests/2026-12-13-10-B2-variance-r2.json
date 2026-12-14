@@ -1,0 +1,9 @@
+{
+  "base_url": "https://api.groq.com/openai/v1",
+  "list_models": false,
+  "sleep_s": 7,
+  "json_mode": true,
+  "runs": [
+    {"model": "openai/gpt-oss-20b", "retrieval": "filtered", "label": "-B2-r2"}
+  ]
+}
