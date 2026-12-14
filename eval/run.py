@@ -48,10 +48,12 @@ def run(
     pipeline: str = "plain_rag",
     resume: Path | None = None,
     per_category: int | None = None,
+    cases_path: Path = GOLDEN,
+    database: str | None = None,
 ) -> Path:
     """Run `pipeline` over the golden set. With `resume`, re-use that run directory and
     only run the cases that are missing or ended in an error (e.g. a quota interruption)."""
-    cases = [json.loads(x) for x in GOLDEN.read_text().splitlines()]
+    cases = [json.loads(x) for x in cases_path.read_text().splitlines()]
     if categories:
         cases = [c for c in cases if c["category"] in categories]
     if per_category:  # the first n cases of each category, for small smoke tests across the whole set
@@ -67,7 +69,7 @@ def run(
         from engine.pipelines.ontology_agent import OntologyAgent
         from engine.store import Store
 
-        runner = OntologyAgent(Store(), model)
+        runner = OntologyAgent(Store(database=database) if database else Store(), model)
     else:
         runner = PlainRAG(Retriever(mode=retrieval), model, k=k)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
@@ -92,7 +94,9 @@ def run(
             **runner.config,
             "started_at": stamp,
             "git_commit": git_commit(),
-            "golden_sha256": hashlib.sha256(GOLDEN.read_bytes()).hexdigest(),
+            "eval_set": cases_path.name,
+            "database": database,
+            "golden_sha256": hashlib.sha256(cases_path.read_bytes()).hexdigest(),
             "n_cases": len(cases),
             "python": platform.python_version(),
         }
