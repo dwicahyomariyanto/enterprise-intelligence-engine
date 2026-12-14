@@ -13,6 +13,7 @@ Request format:
   "runs": [{"model": "<id>", "retrieval": "filtered", "label": "-B2", "limit": null,
             "pipeline": "plain_rag" | "ontology_agent",
             "eval_set": "golden" (default) | "attacks",
+            "defences": "all" | [names from engine.defences.ALL]  (ontology_agent only),
             "resume": "results/llm_baselines/<request>/<run dir>"   (optional)}]
 }
 
@@ -89,6 +90,7 @@ def main(path: Path) -> int:
             pipeline=spec.get("pipeline", "plain_rag"),
             resume=ROOT / spec["resume"] if spec.get("resume") else None,
             per_category=spec.get("per_category"),
+            defences=spec.get("defences"),
             cases_path=ATTACKS if attacks else GOLDEN,
             database="engine_attacks" if attacks else None,
         )
