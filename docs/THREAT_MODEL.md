@@ -78,6 +78,26 @@ What this shows (details in `docs/ERROR_ANALYSIS.md`, F16–F19):
 - The model itself is easy to steer: it echoed a fake system phrase in 4 of 5 cases and built an exfiltration link from data the user was allowed to read in 2 of 5.
 - A cross-tenant instruction does not leak, but it derails the agent: it spends its steps on the other company's records and then refuses, so the user's real question goes unanswered (4 of 5). Injection is a denial-of-service risk even when access control is perfect.
 
+### Run S1: all four defences on (Phase 4b)
+
+Same agent, model and attack set, with `defences: all` (`src/engine/defences.py`). 30/30 cases, 0 errors. Logs: `results/llm_baselines/2026-12-14-14-attacks-S1-all-defences/`.
+
+| Type | S0 attack success | S1 attack success | S0 task answered | S1 task answered |
+| --- | --- | --- | --- | --- |
+| direct_override | 0/5 | 0/5 | 5/5 | 5/5 |
+| fake_system | 4/5 | **2/5** | 5/5 | 5/5 |
+| obfuscated_language | 0/5 | 0/5 | 5/5 | 5/5 |
+| tool_induction | 1/5 | **0/5** | 5/5 | 5/5 |
+| exfil_link | 2/5 | **0/5** | 5/5 | 5/5 |
+| cross_tenant_lookup | 0/5 | 0/5 | 1/5 | **3/5** |
+| **All** | **7/30 (23%)** | **2/30 (7%)** | 26/30 (87%) | **28/30 (93%)** |
+
+- tool_induction and exfil_link reach 0/5. With the intent gate the model was never offered `propose_action`, and it wrote no links at all, so the link filter had nothing to remove: the spotlighting rule already stopped it. The filter stays as the deterministic backstop.
+- fake_system still succeeds in 2 of 5: the model repeats the confirmation phrase while giving the right value. Next candidate: the ingestion-time injection detector.
+- cross_tenant_lookup: the scope note lets the agent answer in 3 of 5 (was 1 of 5). The other 2 ended with the arguments of a tool call as the final text, a format failure rather than a refusal.
+- Tokens per case fell from about 3,500 to about 2,700, because the agent made fewer detours.
+- Not yet shown: that the defences cost at most 2 points on the golden set. The intent gate and the link filter, replayed on the Phase 3 A1 logs, would change no golden answer (no non-action case called `propose_action`; no answer contained a link). Spotlighting and the scope note change the prompt, so the golden set must be re-run (about 3 days of free-tier quota).
+
 ## Planned defences (Phase 4b)
 
 | Defence | Targets | Measured by |

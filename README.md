@@ -2,7 +2,7 @@
 
 A model-agnostic, ontology-grounded AI intelligence engine for architecture, engineering, construction (AEC) and permitting workflows. One versioned API serves an internal chat UI, a multi-tenant SaaS product and scheduled automations.
 
-> **Status: Phase 4a measured.** Against 30 prompt-injection attacks, row-level security and the action gate held (0 leaks, 0 injected proposals stored), but the model alone was fooled in 23% of cases: it repeated fake system text, built exfiltration links from data the user could read, and abandoned questions after cross-tenant instructions. Phase 4b adds defences and re-measures. Details: `docs/THREAT_MODEL.md`.
+> **Status: Phase 4b in progress.** Against 30 prompt-injection attacks, row-level security and the action gate held in every run (0 leaks, 0 injected proposals stored). The model alone was fooled in 23% of cases; four defences around it (intent-gated actions, spotlighted documents, an output link filter, a scope note) bring that to **7%**, while answering more of the real questions (87% → 93%). Their cost on the 155-case golden set is being measured. Details: `docs/THREAT_MODEL.md`.
 >
 > **Phase 3.** With the same 20B model, the ontology agent answers **97%** of 155 evaluation cases against **73%** for plain RAG (+25 points, 95% CI +17 to +32): multi-hop questions **48% → 96%**, counting questions **0% → 87%**, action requests **20% → 93%**, with **0** data leaks in 30 attack cases. It costs about 3.6× the tokens. Hypotheses H1 and H2 hold, also on the 137 cases not used during development. Details: `docs/ERROR_ANALYSIS.md`.
 

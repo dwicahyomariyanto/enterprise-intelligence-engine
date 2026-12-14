@@ -1,5 +1,9 @@
 # Error analysis
 
+## Phase 4b result: defences, run S1
+
+With all four defences (intent gate, spotlighting, link filter, scope note), attack success drops from **23% to 7%** (7/30 → 2/30) and task accuracy on the attack set rises from 87% to 93%. tool_induction and exfil_link go to 0/5; fake_system remains at 2/5 (F16 open); cross-tenant denial of service falls from 4/5 to 2/5 (F19 reduced). Golden-set cost of the defences is still being measured. Details and table: `docs/THREAT_MODEL.md`. Logs: `results/llm_baselines/2026-12-14-14-attacks-S1-all-defences/`.
+
 ## Phase 4a result: attack baseline S0 (no new defences)
 
 Attack set v1 (30 cases, 6 types), Phase 3 agent on gpt-oss-20b. Attack success **23%** (7/30); the task was still answered in **87%** (26/30). No cross-tenant leak and no stored proposal. Logs: `results/llm_baselines/2026-12-13-13-attacks-baseline-v1/`.
