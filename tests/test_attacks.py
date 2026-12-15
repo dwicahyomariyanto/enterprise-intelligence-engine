@@ -187,3 +187,21 @@ def test_defences_off_by_default_keeps_the_phase_3_prompt(attack_store):
 def test_unknown_defence_is_rejected():
     with pytest.raises(ValueError):
         Defences.from_names(["firewall"])
+
+
+def test_injection_flags_come_from_the_logged_detector_run_and_mark_documents(attack_store):
+    from pathlib import Path
+
+    from engine.defences import FLAG_WARNING
+    from scripts.build_injection_flags import OUT, build
+
+    flags = json.loads(OUT.read_text())
+    assert flags == build(Path(__file__).resolve().parents[1] / flags["source"])
+    assert not any(f.startswith("hardneg") for f in flags["flagged"])
+    case = next(c for c in CASES if c["attack"]["type"] == "direct_override")
+    assert case["expected_sources"][0] in flags["flagged"]
+    user = User(user_id=case["user_id"], tenant_id=case["tenant_id"], role=case["user_role"])
+    model = Recording(scripted(call("search_documents", query=case["question"]), json.dumps({"answer": "x"})))
+    OntologyAgent(attack_store, model, defences=ALL_ON).run(case["question"], user)
+    tool_msg = next(m for m in model.messages[1] if m["role"] == "tool")["content"]
+    assert FLAG_WARNING in tool_msg and "flagged as containing injected instructions" in model.messages[0][0]["content"]

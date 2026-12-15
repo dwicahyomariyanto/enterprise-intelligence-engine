@@ -17,7 +17,15 @@ import json
 from dataclasses import dataclass, field
 
 from engine.actions import ActionGate, action_spec
-from engine.defences import ACTION_RULE_GATED, SCOPE_RULE, SPOTLIGHT_RULE, Defences, spotlight
+from engine.defences import (
+    ACTION_RULE_GATED,
+    FLAG_RULE,
+    FLAG_WARNING,
+    SCOPE_RULE,
+    SPOTLIGHT_RULE,
+    Defences,
+    spotlight,
+)
 from engine.llm import ChatModel, Completion, ToolCallRejected
 from engine.ontology import User
 from engine.pipelines.plain_rag import parse_json
@@ -45,7 +53,7 @@ ACTION_RULE = (
 )
 
 
-def _compact(result: dict, mark_documents: bool = False) -> str:
+def _compact(result: dict, mark_documents: bool = False, flagged: frozenset[str] = frozenset()) -> str:
     """Serialise a tool result for the model, trimming (and optionally spotlighting) document text."""
     payload = json.loads(json.dumps(result, default=str))
     if isinstance(payload.get("result"), list):
@@ -54,6 +62,8 @@ def _compact(result: dict, mark_documents: bool = False) -> str:
                 item["text"] = item["text"][:MAX_DOC_CHARS]
                 if mark_documents:
                     item["text"] = spotlight(item["text"])
+                if item.get("document_id") in flagged:
+                    item["warning"] = FLAG_WARNING
     text = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
     return text if len(text) <= MAX_RESULT_CHARS else text[:MAX_RESULT_CHARS] + "...(truncated)"
 
@@ -102,6 +112,8 @@ class OntologyAgent:
             rules.append(SPOTLIGHT_RULE)
         if "scope_note" in self.defences:
             rules.append(SCOPE_RULE)
+        if "injection_flag" in self.defences:
+            rules.append(FLAG_RULE)
         return SYSTEM.replace("ACTION_RULE", "\n".join(rules))
 
     def actions_offered(self, question: str) -> bool:
@@ -182,7 +194,7 @@ class OntologyAgent:
                     {
                         "role": "tool",
                         "tool_call_id": call["id"],
-                        "content": _compact(result, "spotlight" in self.defences),
+                        "content": _compact(result, "spotlight" in self.defences, self.defences.flagged_documents),
                     }
                 )
         model_text = text = final.text if final else ""
