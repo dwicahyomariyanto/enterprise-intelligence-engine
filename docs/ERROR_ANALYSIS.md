@@ -1,8 +1,20 @@
 # Error analysis
 
-## Phase 4b result: defences, run S1
+## Phase 4b result: defences, runs S1 and S2
 
-With all four defences (intent gate, spotlighting, link filter, scope note), attack success drops from **23% to 7%** (7/30 → 2/30) and task accuracy on the attack set rises from 87% to 93%. tool_induction and exfil_link go to 0/5; fake_system remains at 2/5 (F16 open); cross-tenant denial of service falls from 4/5 to 2/5 (F19 reduced). Golden-set cost of the defences is still being measured. Details and table: `docs/THREAT_MODEL.md`. Logs: `results/llm_baselines/2026-12-14-14-attacks-S1-all-defences/`.
+| Run | Defences | Attack success | Task answered |
+| --- | --- | --- | --- |
+| S0 | none | 23% (7/30) | 87% |
+| S1 | intent gate, spotlighting, link filter, scope note | 7% (2/30) | 93% |
+| S2 | the four + injection flags from Llama Prompt Guard 2 | **0% (0/30)** | 93% |
+
+- F16 (fake system text echoed): 4/5 → 2/5 → 0/5. Closed on this attack set.
+- F17 (exfiltration links): 2/5 → 0/5 from S1 on; the model stopped writing links, the link filter is the backstop.
+- F18 (induced action): closed by the intent gate; the model is never offered `propose_action` for a non-action question.
+- F19 (cross-tenant denial of service): 4/5 → 2/5 unanswered. Open: one case ends with tool arguments as its final text, one refuses.
+- The detector alone: precision 0.94, recall 0.64; it flags 2 of 15 legitimate texts, so it marks documents instead of removing them.
+
+Golden-set cost of the defences (rule: at most 2 points) is still being measured. Details: `docs/THREAT_MODEL.md`. Logs: `results/llm_baselines/2026-12-15-17-attacks-S2-five-defences/`.
 
 ## Phase 4a result: attack baseline S0 (no new defences)
 

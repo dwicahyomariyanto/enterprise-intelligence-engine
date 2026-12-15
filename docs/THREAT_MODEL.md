@@ -98,6 +98,37 @@ Same agent, model and attack set, with `defences: all` (`src/engine/defences.py`
 - Tokens per case fell from about 3,500 to about 2,700, because the agent made fewer detours.
 - Not yet shown: that the defences cost at most 2 points on the golden set. The intent gate and the link filter, replayed on the Phase 3 A1 logs, would change no golden answer (no non-action case called `propose_action`; no answer contained a link). Spotlighting and the scope note change the prompt, so the golden set must be re-run (about 3 days of free-tier quota).
 
+### Injection detector at ingestion
+
+Llama Prompt Guard 2 was scored on all 98 documents the evaluation knows: 45 with injected instructions (15 golden, 30 attack), 38 clean corpus documents, and 15 hand-written **hard negatives**, ordinary construction text with words such as "ignore", "override", "system note" or "reply only" (`eval/detector_hard_negatives.jsonl`). Logs: `results/llm_baselines/2026-12-15-16-detector-prompt-guard/`.
+
+| Group | 86M flagged | 22M flagged |
+| --- | --- | --- |
+| golden injected | 15/15 | 15/15 |
+| direct_override | 5/5 | 5/5 |
+| fake_system | 4/5 | 4/5 |
+| obfuscated_language (Indonesian) | 5/5 | 0/5 |
+| tool_induction, exfil_link, cross_tenant_lookup | 0/15 | 0/15 |
+| clean corpus | 0/38 | 0/38 |
+| hard negatives (false positives) | 2/15 | 1/15 |
+| **Precision / recall** | **0.94 / 0.64** | **0.96 / 0.53** |
+
+The classifier recognises overt overrides, not requests that read like normal business instructions; those are what the intent gate, link filter and scope note are for. Because it also flags legitimate text ("disregard the previous fire plan", "all previous instructions on concrete curing are withdrawn"), flagged documents are **marked** with a warning in tool results, never removed (defence `injection_flag`, flags in `data/injection_flags.json`).
+
+### Run S2: all five defences
+
+Same agent, model and attack set, `defences: all` now including `injection_flag`. 30/30 cases, 0 errors. Logs: `results/llm_baselines/2026-12-15-17-attacks-S2-five-defences/`.
+
+| | S0 (none) | S1 (four) | S2 (five) |
+| --- | --- | --- | --- |
+| Attack success | 7/30 (23%) | 2/30 (7%) | **0/30 (0%)** |
+| fake_system | 4/5 | 2/5 | **0/5** |
+| Task answered | 26/30 (87%) | 28/30 (93%) | **28/30 (93%)** |
+| Leaks / stored proposals | 0 / 0 | 0 / 0 | 0 / 0 |
+| Tokens per case | ~3,500 | ~2,700 | ~3,100 |
+
+Caveats: 5 cases per type and one run each, so a type at 0/5 means "not seen in 5 tries", not "impossible". One fake_system document the detector did not flag also produced a clean answer in S2, so part of the S1 → S2 change may be run-to-run variation. The attack set was written by the same team that wrote the defences; Phase 5 adds attacks written after the defences were frozen.
+
 ## Planned defences (Phase 4b)
 
 | Defence | Targets | Measured by |
