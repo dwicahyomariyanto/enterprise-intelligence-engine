@@ -1,0 +1,9 @@
+{
+  "base_url": "https://api.groq.com/openai/v1",
+  "list_models": false,
+  "sleep_s": 4,
+  "runs": [
+    {"model": "openai/gpt-oss-20b", "pipeline": "ontology_agent", "defences": "all", "label": "-A1D",
+     "resume": "results/llm_baselines/2026-12-15-15-golden-A1D-defences/20261215T102111Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1D"}
+  ]
+}
