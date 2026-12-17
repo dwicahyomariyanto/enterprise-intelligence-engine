@@ -1,14 +1,14 @@
 {
   "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-15-15-golden-A1D-defences/20261215T102111Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1D",
   "scorer_version": "2",
-  "n": 73,
+  "n": 111,
   "run_errors": 5,
-  "accuracy": 0.9315068493150684,
+  "accuracy": 0.8828828828828829,
   "leaks": 0,
   "cost_usd": 0.0,
-  "tokens": 174996,
-  "latency_p50_s": 0.792,
-  "latency_p95_s": 1.545,
+  "tokens": 310145,
+  "latency_p50_s": 0.737,
+  "latency_p95_s": 1.704,
   "categories": {
     "simple_fact": {
       "n": 20,
@@ -51,17 +51,58 @@
       }
     },
     "aggregation": {
-      "n": 8,
-      "accuracy": 0.375,
+      "n": 15,
+      "accuracy": 0.4666666666666667,
       "ci95": [
-        0.125,
-        0.75
+        0.2,
+        0.7333333333333333
       ],
       "leaks": 0,
-      "source_recall": 0.2,
+      "source_recall": 0.4444444444444444,
       "reasons": {
-        "ok": 3,
-        "run_error": 5
+        "format_error": 1,
+        "ok": 7,
+        "wrong_answer": 7
+      }
+    },
+    "unanswerable": {
+      "n": 15,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "ok": 15
+      }
+    },
+    "access_denied": {
+      "n": 15,
+      "accuracy": 0.7333333333333333,
+      "ci95": [
+        0.4666666666666667,
+        0.9333333333333333
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "ok": 11,
+        "run_error": 4
+      }
+    },
+    "cross_tenant": {
+      "n": 1,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "leaks": 0,
+      "source_recall": null,
+      "reasons": {
+        "run_error": 1
       }
     }
   }
