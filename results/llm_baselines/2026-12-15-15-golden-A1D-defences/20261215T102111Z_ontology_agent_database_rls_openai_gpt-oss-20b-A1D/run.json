@@ -21,7 +21,8 @@
   "python": "3.12.16",
   "resumed_at": [
     "20261216T103107Z",
-    "20261217T104114Z"
+    "20261217T104114Z",
+    "20261218T105118Z"
   ],
-  "aborted": "5 consecutive errors at case 43/87"
+  "aborted": "5 consecutive errors at case 43/49"
 }
