@@ -30,6 +30,20 @@ class ToolResult:
         return {"found": self.found, "result": self.result, "sources": self.sources}
 
 
+class ToolArgumentError(ValueError):
+    """An argument the model can correct; the agent returns the message to the model as a tool error."""
+
+
+def _reject_company_as_project(db, project: str | None) -> None:
+    """The model sometimes passes the user's company name as the project filter (F20), which silently
+    matches nothing. Results are already scoped to the company by row-level security, so say so."""
+    if project and db.run("SELECT 1 FROM ontology.tenants WHERE lower(name) = lower(:p)", p=project):
+        raise ToolArgumentError(
+            f"'{project}' is a company, not a project. Results are already limited to your company: "
+            "call again without the project filter."
+        )
+
+
 def _where(filters: dict[str, Any]) -> tuple[str, dict]:
     clauses, params = [], {}
     mapping = {
@@ -94,6 +108,7 @@ class OntologyTools:
             {"project": project, "status": status, "permit_type": permit_type, "jurisdiction": jurisdiction}
         )
         with self.store.session(user) as db:
+            _reject_company_as_project(db, project)
             rows = db.run(
                 f"SELECT p.permit_id, pr.name, p.permit_type, p.status {PERMIT_JOIN} WHERE {where} "
                 "ORDER BY pr.name, p.permit_type",
@@ -125,6 +140,7 @@ class OntologyTools:
     def reviewers_for_project(self, user: User, project: str, status: str | None = None) -> ToolResult:
         where, params = _where({"project": project, "status": status})
         with self.store.session(user) as db:
+            _reject_company_as_project(db, project)
             rows = db.run(
                 f"""SELECT p.permit_id, s.name {PERMIT_JOIN}
                     JOIN ontology.stakeholders s ON s.stakeholder_id = p.reviewer_id
@@ -151,6 +167,7 @@ class OntologyTools:
             where += " AND i.result = :result"
             params["result"] = result
         with self.store.session(user) as db:
+            _reject_company_as_project(db, project)
             rows = db.run(
                 f"SELECT i.inspection_id {PERMIT_JOIN} JOIN ontology.inspections i ON i.permit_id = p.permit_id "
                 f"WHERE {where}",

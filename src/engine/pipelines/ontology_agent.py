@@ -32,6 +32,7 @@ from engine.pipelines.plain_rag import parse_json
 from engine.router import route
 from engine.store import Store
 from engine.tools import OntologyTools, registry, tool_specs
+from engine.tools.ontology_tools import ToolArgumentError
 
 PROMPT_VERSION = "ontology-agent-v2"  # v2: tools are already scoped to the user's company
 # With defences on, the prompt gains the rules in engine.defences; the version records which.
@@ -154,6 +155,8 @@ class OntologyAgent:
             result = self.functions[name](user, **args)
         except TypeError as err:
             return {"error": f"bad arguments for {name}: {err}"}
+        except ToolArgumentError as err:
+            return {"error": str(err)}
         state["sources"].extend(s for s in result.sources if s not in state["sources"])
         return result.as_dict()
 

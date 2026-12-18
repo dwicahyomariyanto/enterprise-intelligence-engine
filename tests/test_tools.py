@@ -42,3 +42,33 @@ def test_unknown_role_gets_nothing(tools):
     user = User(user_id="u", tenant_id="t_arcadia", role="intruder")
     assert tools.count_permits(user).result == {"count": 0}
     assert not tools.search_documents(user, "permit").found
+
+
+def test_company_name_as_project_filter_is_rejected_with_a_correctable_message(store):
+    import pytest
+
+    from engine.ontology import User
+    from engine.tools.ontology_tools import OntologyTools, ToolArgumentError
+
+    user = User(user_id="t_arcadia_eng", tenant_id="t_arcadia", role="engineer")
+    tools = OntologyTools(store)
+    for call in (
+        lambda: tools.count_permits(user, project="Arcadia Design Build"),
+        lambda: tools.reviewers_for_project(user, project="arcadia design build"),
+        lambda: tools.count_inspections(user, project="Arcadia Design Build"),
+    ):
+        with pytest.raises(ToolArgumentError, match="is a company, not a project"):
+            call()
+    assert tools.count_permits(user, project="No Such Project").result == {"count": 0}  # unknown names unchanged
+
+
+def test_agent_returns_the_tool_argument_error_to_the_model(store):
+    from engine.ontology import User
+    from engine.pipelines.ontology_agent import OntologyAgent
+    from tests.test_agent import call, scripted
+
+    user = User(user_id="t_arcadia_eng", tenant_id="t_arcadia", role="engineer")
+    out = OntologyAgent(store, scripted(call("count_permits", project="Arcadia Design Build"), '{"answer": 0}')).run(
+        "How many permits?", user
+    )
+    assert out["tool_calls"][0]["ok"] is False and out["parsed"]["answer"] == 0
