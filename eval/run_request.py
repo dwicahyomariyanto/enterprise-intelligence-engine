@@ -13,7 +13,9 @@ Request format:
   "runs": [{"model": "<id>", "retrieval": "filtered", "label": "-B2", "limit": null,
             "pipeline": "plain_rag" | "ontology_agent",
             "eval_set": "golden" (default) | "attacks",
-            "resume": "results/llm_baselines/<request>/<run dir>"   (optional)}]
+            "defences": "all" | [names from engine.defences.ALL]  (ontology_agent only),
+            "resume": "results/llm_baselines/<request>/<run dir>"   (optional)}],
+  "detectors": [{"model": "<classifier id>", "threshold": 0.5}]   (optional, eval/detector_eval.py)
 }
 
 The API key comes only from the LLM_API_KEY environment variable (a repository
@@ -89,6 +91,7 @@ def main(path: Path) -> int:
             pipeline=spec.get("pipeline", "plain_rag"),
             resume=ROOT / spec["resume"] if spec.get("resume") else None,
             per_category=spec.get("per_category"),
+            defences=spec.get("defences"),
             cases_path=ATTACKS if attacks else GOLDEN,
             database="engine_attacks" if attacks else None,
         )
@@ -96,6 +99,16 @@ def main(path: Path) -> int:
             report.append(f"## {run_dir.name}\n\n{attack_markdown(score_attack_run(run_dir))}\n")
         else:
             report.append(f"## {run_dir.name}\n\n{to_markdown(score_run(run_dir))}\n")
+    for spec in request.get("detectors", []):  # prompt-injection classifiers, see eval/detector_eval.py
+        from eval.detector_eval import run as run_detector
+        from eval.detector_eval import to_markdown as detector_markdown
+
+        model = OpenAICompatibleModel(
+            name=spec["model"], base_url=request["base_url"], api_key=api_key, json_mode=False, seed=None
+        )
+        label = spec["model"].replace("/", "_")
+        m = run_detector(model, out / f"detector_{label}", spec.get("threshold", 0.5))
+        report.append(f"## detector {spec['model']}\n\n{detector_markdown(m)}\n")
     (out / "REPORT.md").write_text("\n".join(report) or "No runs requested.\n")
     print("\n".join(report))
     return 0

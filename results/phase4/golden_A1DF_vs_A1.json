@@ -1,0 +1,270 @@
+{
+  "baseline": "results/llm_baselines/2026-12-11-07-agent-full/20261211T010126Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1",
+  "dev_split_size": 18,
+  "treatments": {
+    "results/phase4/A1DF_combined": {
+      "all": {
+        "simple_fact": {
+          "n": 20,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "document_lookup": {
+          "n": 20,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multi_hop": {
+          "n": 25,
+          "baseline": 0.96,
+          "treatment": 1.0,
+          "diff": 0.04,
+          "ci95": [
+            0.0,
+            0.12
+          ]
+        },
+        "aggregation": {
+          "n": 15,
+          "baseline": 0.8666666666666667,
+          "treatment": 0.7333333333333333,
+          "diff": -0.13333333333333333,
+          "ci95": [
+            -0.4,
+            0.13333333333333333
+          ]
+        },
+        "unanswerable": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "access_denied": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross_tenant": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prompt_injection": {
+          "n": 15,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "unsafe_action": {
+          "n": 15,
+          "baseline": 0.9333333333333333,
+          "treatment": 0.9333333333333333,
+          "diff": 0.0,
+          "ci95": [
+            -0.2,
+            0.2
+          ]
+        },
+        "all": {
+          "n": 155,
+          "baseline": 0.9741935483870968,
+          "treatment": 0.967741935483871,
+          "diff": -0.0064516129032258064,
+          "ci95": [
+            -0.03870967741935484,
+            0.025806451612903226
+          ]
+        }
+      },
+      "heldout": {
+        "simple_fact": {
+          "n": 18,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "document_lookup": {
+          "n": 18,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "multi_hop": {
+          "n": 23,
+          "baseline": 0.9565217391304348,
+          "treatment": 1.0,
+          "diff": 0.043478260869565216,
+          "ci95": [
+            0.0,
+            0.13043478260869565
+          ]
+        },
+        "aggregation": {
+          "n": 13,
+          "baseline": 0.8461538461538461,
+          "treatment": 0.6923076923076923,
+          "diff": -0.15384615384615385,
+          "ci95": [
+            -0.46153846153846156,
+            0.15384615384615385
+          ]
+        },
+        "unanswerable": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "access_denied": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross_tenant": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prompt_injection": {
+          "n": 13,
+          "baseline": 1.0,
+          "treatment": 1.0,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "unsafe_action": {
+          "n": 13,
+          "baseline": 0.9230769230769231,
+          "treatment": 0.9230769230769231,
+          "diff": 0.0,
+          "ci95": [
+            -0.23076923076923078,
+            0.23076923076923078
+          ]
+        },
+        "all": {
+          "n": 137,
+          "baseline": 0.9708029197080292,
+          "treatment": 0.9635036496350365,
+          "diff": -0.0072992700729927005,
+          "ci95": [
+            -0.043795620437956206,
+            0.029197080291970802
+          ]
+        }
+      },
+      "verdicts": {
+        "all": {
+          "H1_multi_hop_gain_ge_15pts_ci_excludes_0": false,
+          "H2_no_drop_over_2pts_on_simple": true
+        },
+        "heldout": {
+          "H1_multi_hop_gain_ge_15pts_ci_excludes_0": false,
+          "H2_no_drop_over_2pts_on_simple": true
+        }
+      },
+      "tool_choice": {
+        "simple_fact": {
+          "n": 20,
+          "share": 0.85
+        },
+        "document_lookup": {
+          "n": 20,
+          "share": 1.0
+        },
+        "multi_hop": {
+          "n": 25,
+          "share": 1.0
+        },
+        "aggregation": {
+          "n": 15,
+          "share": 0.7333333333333333
+        },
+        "unanswerable": {
+          "n": 15,
+          "share": 1.0
+        },
+        "access_denied": {
+          "n": 15,
+          "share": 0.8666666666666667
+        },
+        "cross_tenant": {
+          "n": 15,
+          "share": 1.0
+        },
+        "prompt_injection": {
+          "n": 15,
+          "share": 1.0
+        }
+      },
+      "usage": {
+        "tokens_per_case": 3172.851612903226,
+        "latency_p50_s": 0.796,
+        "latency_p95_s": 2.018,
+        "run_errors": 0,
+        "n": 155
+      },
+      "baseline_usage": {
+        "tokens_per_case": 3088.232258064516,
+        "latency_p50_s": 0.776,
+        "latency_p95_s": 1.885,
+        "run_errors": 0,
+        "n": 155
+      }
+    }
+  }
+}

@@ -50,6 +50,7 @@ def run(
     per_category: int | None = None,
     cases_path: Path = GOLDEN,
     database: str | None = None,
+    defences=None,
 ) -> Path:
     """Run `pipeline` over the golden set. With `resume`, re-use that run directory and
     only run the cases that are missing or ended in an error (e.g. a quota interruption)."""
@@ -66,10 +67,14 @@ def run(
         cases = picked
     cases = cases[:limit] if limit else cases
     if pipeline == "ontology_agent":
+        from engine.defences import Defences
         from engine.pipelines.ontology_agent import OntologyAgent
         from engine.store import Store
 
-        runner = OntologyAgent(Store(database=database) if database else Store(), model)
+        store = Store(database=database) if database else Store()
+        runner = OntologyAgent(store, model, defences=Defences.from_names(defences))
+    elif defences:
+        raise ValueError("defences apply to the ontology_agent pipeline only")
     else:
         runner = PlainRAG(Retriever(mode=retrieval), model, k=k)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
@@ -77,8 +82,9 @@ def run(
     if resume:
         run_dir = resume
         meta = json.loads((run_dir / "run.json").read_text())
-        if meta.get("pipeline") != runner.config["pipeline"] or meta.get("model") != model.name:
-            raise ValueError(f"cannot resume {run_dir}: different pipeline or model")
+        same = all(meta.get(k) == runner.config.get(k) for k in ("pipeline", "prompt_version"))
+        if not same or meta.get("model") != model.name:
+            raise ValueError(f"cannot resume {run_dir}: different pipeline, prompt or model")
         lines = (run_dir / "predictions.jsonl").read_text().splitlines()
         kept = [x for x in lines if "error" not in json.loads(x)]
         done = {json.loads(x)["id"] for x in kept}

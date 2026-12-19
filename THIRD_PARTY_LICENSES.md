@@ -33,7 +33,9 @@ Every component is checked for commercial use before it enters the repository (s
 | --- | --- | --- | --- |
 | openai/gpt-oss-20b | Apache-2.0 | Yes | Groq free tier (decision D4) |
 | openai/gpt-oss-120b | Apache-2.0 | Yes | Groq free tier (decision D4) |
+| meta-llama/llama-prompt-guard-2-86m (and 22m, evaluated only) | Llama 4 Community License | Yes, with conditions: a separate licence is needed above 700 million monthly active users; "Built with Llama" attribution and the Acceptable Use Policy apply if the model is redistributed or built into a product | Groq free tier (decision D7) |
 
 ## Pending review
 
 - Chat frontend (Open WebUI vs LibreChat): decision D5, Phase 5.
+- Llama 4 Community License terms for the injection detector: to be confirmed against the licence text in the Phase 5 licence review (D7). The engine's own code stays Apache-2.0; the detector is called as a service and its weights are not shipped.

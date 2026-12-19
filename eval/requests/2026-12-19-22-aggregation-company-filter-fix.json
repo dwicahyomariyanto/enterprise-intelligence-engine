@@ -1,0 +1,9 @@
+{
+  "base_url": "https://api.groq.com/openai/v1",
+  "list_models": false,
+  "sleep_s": 4,
+  "runs": [
+    {"model": "openai/gpt-oss-20b", "pipeline": "ontology_agent", "categories": ["aggregation"], "label": "-A1F-agg"},
+    {"model": "openai/gpt-oss-20b", "pipeline": "ontology_agent", "defences": "all", "categories": ["aggregation"], "label": "-A1DF-agg"}
+  ]
+}

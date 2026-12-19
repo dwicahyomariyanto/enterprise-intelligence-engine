@@ -78,3 +78,17 @@ Recommendation: decide after reading both current licenses in full; record the f
 Recommendation: local issuer with the same claim names as Entra ID (tenant ID, roles), documented as a stand-in.
 
 **Decision (2026-12-10, approved by the maintainer):** local issuer with Entra ID claim names.
+
+## D7: Prompt-injection detector
+
+| Option | For | Against |
+| --- | --- | --- |
+| Llama Prompt Guard 2 86M (Groq) | Multilingual; caught the Indonesian attacks; on the account | Llama 4 Community License (conditions, not Apache-2.0); misses indirect requests |
+| Llama Prompt Guard 2 22M | Smaller, cheaper | Missed all Indonesian attacks (0/5) |
+| No detector | No licence question | fake_system attacks still succeed in 2/5 (run S1) |
+
+Measured on 98 documents (`results/llm_baselines/2026-12-15-16-detector-prompt-guard/`): 86M precision 0.94, recall 0.64; 22M precision 0.96, recall 0.53. Both flag every overt override and none of the 38 clean corpus documents; both miss requests phrased as ordinary business instructions (exfiltration links, actions, lookups), which the other defences cover.
+
+Recommendation: 86M, used to mark documents at ingestion (not to delete them), threshold 0.5 fixed before the run.
+
+**Decision (2026-12-15, proposed; the maintainer decides when reviewing PR #8).**
