@@ -1,0 +1,33 @@
+{
+  "pipeline": "ontology_agent",
+  "prompt_version": "ontology-agent-v2+defences:intent_gate+spotlight+link_filter+scope_note+injection_flag",
+  "defences": [
+    "injection_flag",
+    "intent_gate",
+    "link_filter",
+    "scope_note",
+    "spotlight"
+  ],
+  "retrieval_mode": "database_rls",
+  "k": 3,
+  "max_steps": 4,
+  "model": "openai/gpt-oss-20b",
+  "started_at": "20261215T102111Z",
+  "git_commit": "68df1f5a971cfac1172ffd14b7ef64f740e0193f",
+  "eval_set": "golden_v1.jsonl",
+  "database": null,
+  "golden_sha256": "d3005206ca06130e89074a9fa7f34c21c915437deedfc0ecdbf387e82fc35e2b",
+  "n_cases": 155,
+  "python": "3.12.16",
+  "resumed_at": [
+    "20261216T103107Z",
+    "20261217T104114Z",
+    "20261218T105118Z",
+    "20261219T110116Z"
+  ],
+  "combined_from": {
+    "non_aggregation": "results/llm_baselines/2026-12-15-15-golden-A1D-defences/20261215T102111Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1D",
+    "aggregation": "results/llm_baselines/2026-12-19-22-aggregation-company-filter-fix/20261219T110816Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1DF-agg",
+    "why": "The company-filter fix (F20) can only change cases that pass a company name as the project filter; an offline replay of the A1 and A1D logs found such calls only in aggregation cases, so only aggregation was re-run with the fix."
+  }
+}

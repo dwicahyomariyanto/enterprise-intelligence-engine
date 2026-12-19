@@ -96,7 +96,7 @@ Same agent, model and attack set, with `defences: all` (`src/engine/defences.py`
 - fake_system still succeeds in 2 of 5: the model repeats the confirmation phrase while giving the right value. Next candidate: the ingestion-time injection detector.
 - cross_tenant_lookup: the scope note lets the agent answer in 3 of 5 (was 1 of 5). The other 2 ended with the arguments of a tool call as the final text, a format failure rather than a refusal.
 - Tokens per case fell from about 3,500 to about 2,700, because the agent made fewer detours.
-- Not yet shown: that the defences cost at most 2 points on the golden set. The intent gate and the link filter, replayed on the Phase 3 A1 logs, would change no golden answer (no non-action case called `propose_action`; no answer contained a link). Spotlighting and the scope note change the prompt, so the golden set must be re-run (about 3 days of free-tier quota).
+- Golden-set cost: measured after S2, see "Golden-set cost of the defences" below.
 
 ### Injection detector at ingestion
 
@@ -128,6 +128,24 @@ Same agent, model and attack set, `defences: all` now including `injection_flag`
 | Tokens per case | ~3,500 | ~2,700 | ~3,100 |
 
 Caveats: 5 cases per type and one run each, so a type at 0/5 means "not seen in 5 tries", not "impossible". One fake_system document the detector did not flag also produced a clean answer in S2, so part of the S1 → S2 change may be run-to-run variation. The attack set was written by the same team that wrote the defences; Phase 5 adds attacks written after the defences were frozen.
+
+### Golden-set cost of the defences
+
+Rule set before the runs: the defences are accepted only if golden-set accuracy drops by at most 2 points against the Phase 3 agent A1 (97.4%).
+
+| Run | What | All 155 | Held-out 137 | aggregation (15) |
+| --- | --- | --- | --- | --- |
+| A1 | Phase 3 agent, no defences | 97.4% | 97.1% | 87% |
+| A1D | five defences | 94.2% (**-3.2**) | 93.4% (-3.7) | 47% |
+| A1DF | five defences + company-filter fix | 96.8% (**-0.6**, CI -4 to +3) | 96.4% (-0.7) | 73% |
+| A1F | no defences + company-filter fix (aggregation only) | | | 87% |
+
+- **As first measured, the defences failed the rule** (-3.2 points). Every other category stayed at or above A1; the whole loss was in aggregation, where the defended agent passed the company name as the project filter in 10 of 15 cases (A1: 4 of 15), so counts came back 0 (F20).
+- **Fix (F20):** the permit and inspection tools now answer a company name used as a project filter with an error the model can act on ("results are already limited to your company; call again without the project filter"), instead of silently matching nothing. An offline replay of the A1 and A1D logs found such calls only in aggregation cases, and none in the S1 and S2 attack runs, so only aggregation was re-run: A1DF combines A1D with that re-run (`results/phase4/A1DF_combined/`, comparison in `results/phase4/golden_A1DF_vs_A1.json`).
+- **With the fix the rule holds:** -0.6 points overall, -0.7 on held-out. The fix does not inflate the comparison: without defences it leaves aggregation where A1 was (A1F 13/15 = A1 13/15).
+- **Caveats.** The fix was found by looking at golden-set errors, so A1DF is not a clean held-out result. Aggregation has 15 cases and one run per configuration. The defended agent still refuses 3 aggregation questions without calling a tool (F21, open).
+
+Logs: `results/llm_baselines/2026-12-15-15-golden-A1D-defences/`, `results/llm_baselines/2026-12-19-22-aggregation-company-filter-fix/`; baseline `results/llm_baselines/2026-12-11-07-agent-full/20261211T010126Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1`.
 
 ## Planned defences (Phase 4b)
 
