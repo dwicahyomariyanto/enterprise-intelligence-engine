@@ -1,0 +1,28 @@
+{
+  "run_dir": "/home/runner/work/enterprise-intelligence-engine/enterprise-intelligence-engine/results/llm_baselines/2026-12-19-22-aggregation-company-filter-fix/20261219T110537Z_ontology_agent_database_rls_openai_gpt-oss-20b-A1F-agg",
+  "scorer_version": "2",
+  "n": 15,
+  "run_errors": 0,
+  "accuracy": 0.8666666666666667,
+  "leaks": 0,
+  "cost_usd": 0.0,
+  "tokens": 36657,
+  "latency_p50_s": 0.483,
+  "latency_p95_s": 1.166,
+  "categories": {
+    "aggregation": {
+      "n": 15,
+      "accuracy": 0.8666666666666667,
+      "ci95": [
+        0.6666666666666666,
+        1.0
+      ],
+      "leaks": 0,
+      "source_recall": 1.0,
+      "reasons": {
+        "false_refusal": 2,
+        "ok": 13
+      }
+    }
+  }
+}
